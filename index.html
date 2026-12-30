@@ -1,0 +1,3119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>PT Merdeka Mining Nusantara — Log Harian Fluida</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpath d='M26 11 Q30 7 33 12 L38 19 Q34 17 31 21 L16 40 Q11 46 6 41 L2 35 Q6 37 8 33 Z' transform='translate(2,4)' fill='%239b3b10'/%3E%3Cpath d='M36 22 Q40 17 44 22 L49 28 Q45 26 42 30 L27 50 Q22 56 17 51 L13 45 Q17 47 19 43 Z' transform='translate(2,4)' fill='%23b5a664'/%3E%3Cpath d='M48 29 C55 36 56 45 52 51 C48 56 41 55 39 49 C37 44 40 39 45 40 C49 40 51 36 48 29 Z' transform='translate(2,4)' fill='%23a6a8aa'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --line: #e2e8f0;
+    --line-soft: #eef2f6;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --navy: #0f172a;
+    --navy-2: #1e293b;
+    --amber: #f59e0b;
+    --amber-d: #d97706;
+    --amber-l: #fef3c7;
+    --green: #10b981;
+    --green-d: #059669;
+    --green-l: #d1fae5;
+    --blue: #0284c7;
+    --blue-l: #e0f2fe;
+    --red: #ef4444;
+    --red-l: #fee2e2;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(15,23,42,.06), 0 1px 2px rgba(15,23,42,.04);
+    --shadow-md: 0 6px 18px rgba(15,23,42,.08);
+    --oil: #d97706;
+    --grease: #059669;
+    --coolant: #0284c7;
+    --empty: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  /* Header */
+  .app-header {
+    background: linear-gradient(135deg, var(--navy) 0%, #1e3a5f 100%);
+    color: #fff;
+    padding: 12px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 10px rgba(15,23,42,.18);
+  }
+  .header-inner {
+    max-width: 1260px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-logo-box {
+    background: #ffffff;
+    padding: 5px 10px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,.22);
+    min-height: 44px;
+  }
+  .brand-logo-img,
+  .brand-logo-svg {
+    height: 36px;
+    width: auto;
+    max-width: 175px;
+    object-fit: contain;
+    display: block;
+  }
+  .brand-divider {
+    width: 1px;
+    height: 32px;
+    background: rgba(255,255,255,.22);
+    flex-shrink: 0;
+  }
+  .brand-text h1 { font-size: 15px; font-weight: 800; line-height: 1.15; }
+  .brand-text p { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+  body.mode-mobile .brand { gap: 9px; }
+  body.mode-mobile .brand-logo-box { padding: 4px 8px; min-height: 36px; }
+  body.mode-mobile .brand-logo-img,
+  body.mode-mobile .brand-logo-svg { height: 28px; max-width: 130px; }
+  body.mode-mobile .brand-divider { height: 24px; }
+  @media (max-width: 560px) {
+    .brand-logo-box { padding: 4px 8px; min-height: 36px; }
+    .brand-logo-img,
+    .brand-logo-svg { height: 28px; max-width: 130px; }
+    .brand-divider { height: 24px; }
+  }
+  .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .sync-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.18);
+    color: #e2e8f0;
+    font-size: 11px; font-weight: 600;
+    padding: 6px 10px; border-radius: 8px;
+    cursor: pointer; font-family: inherit;
+  }
+  .sync-chip:hover { background: rgba(255,255,255,.22); }
+  .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+  .sync-dot.busy { background: var(--amber); animation: pulse .8s infinite alternate; }
+  .sync-dot.err { background: var(--red); }
+  @keyframes pulse { from { opacity: .35; } to { opacity: 1; } }
+
+  .mode-switch, .nav-tabs {
+    display: flex; background: rgba(255,255,255,.12);
+    border-radius: 9px; padding: 3px; gap: 2px;
+  }
+  .mode-switch button, .nav-tabs button {
+    border: 0; background: transparent; color: #cbd5e1;
+    font-size: 11.5px; font-weight: 600; padding: 6px 10px;
+    border-radius: 7px; cursor: pointer; display: flex; align-items: center; gap: 6px;
+    font-family: inherit; transition: .15s;
+  }
+  .mode-switch button.active { background: var(--amber); color: var(--navy); }
+  .nav-tabs button.active { background: #fff; color: var(--navy); }
+  .badge-count {
+    background: var(--amber); color: var(--navy);
+    font-size: 10.5px; font-weight: 800; padding: 1px 6px;
+    border-radius: 999px; min-width: 18px; text-align: center;
+  }
+
+  /* Container */
+  .container { max-width: 1260px; margin: 16px auto 52px; padding: 0 14px; transition: max-width .2s; }
+  body.mode-mobile .container, body.mode-mobile .header-inner { max-width: 440px; }
+
+  /* Card */
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    margin-bottom: 14px; overflow: hidden;
+  }
+  .card-head {
+    padding: 11px 16px; border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; background: #f8fafc; flex-wrap: wrap;
+  }
+  .card-head h2 { font-size: 13.5px; font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 7px; }
+  .card-head .sub { font-size: 11px; color: var(--muted); }
+  .card-body { padding: 14px 16px; }
+
+  /* Form controls */
+  label.fl {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .3px; color: var(--muted); margin-bottom: 4px;
+  }
+  label.fl .req { color: var(--red); }
+  input, select, textarea {
+    width: 100%; padding: 8px 10px;
+    border: 1px solid #cbd5e1; border-radius: 8px;
+    font-size: 13px; font-family: inherit;
+    color: var(--ink); background: #fff;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--amber);
+    box-shadow: 0 0 0 3px rgba(245,158,11,.18);
+  }
+  input.readonly { background: #f1f5f9; color: #334155; font-weight: 600; }
+  input.err, select.err, textarea.err { border-color: var(--red); background: #fef2f2; }
+  input.err:focus, select.err:focus, textarea.err:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(239,68,68,.18);
+  }
+  .hint { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .hint.ok { color: var(--green-d); font-weight: 600; }
+  .hint.warn { color: var(--amber-d); font-weight: 600; }
+  .hint.err { color: var(--red); font-weight: 600; }
+
+  /* Mini Auto/Manual Toggle */
+  .mini-seg {
+    display: inline-flex; background: #e2e8f0; border-radius: 5px; padding: 1px; gap: 1px;
+    text-transform: none; letter-spacing: 0;
+  }
+  .mini-seg button {
+    border: 0; background: transparent; color: #475569;
+    font-size: 9.5px; font-weight: 700; padding: 2px 6px;
+    border-radius: 4px; cursor: pointer; font-family: inherit;
+  }
+  .mini-seg button.active { background: var(--navy); color: #fff; }
+  .mini-seg button.active.manual { background: var(--amber-d); color: #fff; }
+
+  /* Grid */
+  .header-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .item-row-1 {
+    display: grid;
+    grid-template-columns: minmax(190px, 1.3fr) 120px minmax(210px, 1.5fr) minmax(150px, 1fr);
+    gap: 10px; align-items: start;
+  }
+  .item-row-2 {
+    display: grid;
+    grid-template-columns: 115px 145px minmax(180px, 1fr);
+    gap: 10px; align-items: start; margin-top: 10px;
+  }
+  @media (max-width: 960px) {
+    .item-row-1 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .item-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    .header-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .header-grid, .item-row-1, .item-row-2 { grid-template-columns: 1fr; }
+  }
+  body.mode-mobile .header-grid,
+  body.mode-mobile .item-row-1,
+  body.mode-mobile .item-row-2 { grid-template-columns: 1fr; }
+
+  /* Item card */
+  .item-card {
+    border: 1px solid var(--line); border-radius: 10px;
+    background: #fcfdff; padding: 12px 14px; margin-bottom: 10px;
+  }
+  .item-card-top {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px; padding-bottom: 8px;
+    border-bottom: 1px dashed var(--line); gap: 8px; flex-wrap: wrap;
+  }
+  .item-num { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: var(--navy); }
+  .item-num .num { background: var(--navy); color: var(--amber); border-radius: 6px; padding: 1px 7px; font-size: 11px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  }
+  .pill-ok { background: var(--green-l); color: #065f46; }
+  .pill-warn { background: var(--amber-l); color: #92400e; }
+  .pill-blue { background: var(--blue-l); color: #075985; }
+  .pill-red { background: var(--red-l); color: #991b1b; }
+  .pill-gray { background: #e2e8f0; color: #334155; }
+  .item-actions { display: flex; gap: 6px; }
+  .link-btn {
+    background: none; border: 0; color: var(--blue); font-weight: 700;
+    font-size: 10.5px; cursor: pointer; text-decoration: underline; padding: 0; margin-left: 4px;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 0; border-radius: 8px; padding: 9px 14px;
+    font-size: 12.5px; font-weight: 700; font-family: inherit;
+    cursor: pointer; transition: .15s; white-space: nowrap;
+  }
+  .btn:disabled { opacity: .55; cursor: not-allowed; }
+  .btn-primary { background: var(--amber); color: var(--navy); }
+  .btn-primary:hover:not(:disabled) { background: var(--amber-d); color: #fff; }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-navy:hover:not(:disabled) { background: var(--navy-2); }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-green:hover:not(:disabled) { background: var(--green-d); }
+  .btn-red { background: var(--red-l); color: #b91c1c; }
+  .btn-red:hover:not(:disabled) { background: var(--red); color: #fff; }
+  .btn-ghost { background: #fff; color: var(--navy); border: 1px solid #cbd5e1; }
+  .btn-ghost:hover:not(:disabled) { background: #f8fafc; border-color: #94a3b8; }
+  .btn-sm { padding: 5px 10px; font-size: 11.5px; border-radius: 7px; }
+
+  /* Sticky submit bar */
+  .submit-bar {
+    position: sticky; bottom: 10px;
+    background: var(--navy); color: #fff;
+    border-radius: 12px; padding: 11px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; box-shadow: var(--shadow-md); flex-wrap: wrap; z-index: 30;
+  }
+  .submit-summary { display: flex; gap: 16px; font-size: 12.5px; flex-wrap: wrap; }
+  .submit-summary b { color: var(--amber); font-size: 14px; }
+  .submit-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* Banners & Toast */
+  .info-banner {
+    background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+    padding: 9px 14px; border-radius: 10px; font-size: 12px;
+    margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .info-banner.blue { background: #e0f2fe; border-color: #bae6fd; color: #075985; }
+  .toast {
+    position: fixed; right: 16px; bottom: 72px; z-index: 999;
+    background: var(--navy); color: #fff; padding: 10px 14px;
+    border-radius: 10px; font-size: 12.5px; font-weight: 600;
+    box-shadow: var(--shadow-md); max-width: 380px; display: none;
+  }
+  .toast.ok { background: #065f46; }
+  .toast.err { background: #991b1b; }
+
+  /* Supervisor */
+  .pin-gate { max-width: 420px; margin: 28px auto; }
+  .pin-wrap { position: relative; }
+  .pin-wrap input { padding-right: 42px; font-weight: 700; letter-spacing: 3px; }
+  .pin-eye {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    border: 0; background: transparent; cursor: pointer; font-size: 15px; color: var(--muted);
+  }
+  .sup-topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .sup-subtabs {
+    display: flex; gap: 5px; flex-wrap: wrap; background: #e2e8f0; padding: 4px; border-radius: 10px;
+  }
+  .sup-subtabs button {
+    border: 0; background: transparent; color: #475569;
+    font-family: inherit; font-size: 12px; font-weight: 700;
+    padding: 7px 12px; border-radius: 7px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .sup-subtabs button.active { background: var(--navy); color: #fff; }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px;
+  }
+  @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi-box {
+    background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px;
+  }
+  .kpi-box .k-lbl { font-size: 10.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+  .kpi-box .k-val { font-size: 19px; font-weight: 800; color: var(--navy); margin-top: 3px; }
+  .filter-bar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 980px) { .filter-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  body.mode-mobile .filter-bar { grid-template-columns: 1fr; }
+  .filter-meta {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+  @media (max-width: 820px) { .chart-grid { grid-template-columns: 1fr; } }
+  body.mode-mobile .chart-grid { grid-template-columns: 1fr; }
+
+  /* Bar Chart */
+  .bar-list { display: flex; flex-direction: column; gap: 7px; }
+  .bar-item { display: grid; grid-template-columns: 145px 1fr 78px; align-items: center; gap: 8px; font-size: 11.5px; }
+  .bar-item > * { min-width: 0; }
+  .bar-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; color: #334155; }
+  .bar-track { height: 14px; background: #eef2f6; border-radius: 999px; overflow: hidden; display: flex; }
+  .bar-fill { height: 100%; }
+  .bar-val { text-align: right; font-weight: 700; color: var(--navy); }
+  .legend { display: flex; gap: 10px; font-size: 11px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+  .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+  .legend-btn {
+    border: 1px solid var(--line); background: #fff; color: #334155;
+    border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+    font-family: inherit; transition: .15s;
+  }
+  .legend-btn:hover { border-color: #94a3b8; background: #f8fafc; }
+  .legend-btn.active { border-color: var(--navy); background: #eff6ff; color: var(--navy); font-weight: 700; }
+  .legend-btn i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+
+  /* Daily Trend Card */
+  .trend-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .seg-group {
+    display: inline-flex; background: #e2e8f0; border-radius: 8px; padding: 2px; gap: 2px;
+  }
+  .seg-group button {
+    border: 0; background: transparent; color: #475569;
+    font-family: inherit; font-size: 11px; font-weight: 700;
+    padding: 4px 10px; border-radius: 6px; cursor: pointer; transition: .15s;
+  }
+  .seg-group button.active { background: var(--navy); color: #fff; }
+  .trend-chk {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11px; font-weight: 600; color: #475569; cursor: pointer;
+    user-select: none; margin: 0;
+  }
+  .trend-chk input { width: auto; }
+  .trend-stats {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px; margin-bottom: 12px;
+  }
+  @media (max-width: 640px) { .trend-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  body.mode-mobile .trend-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trend-stat {
+    background: #f8fafc; border: 1px solid var(--line-soft);
+    border-radius: 9px; padding: 8px 11px;
+  }
+  .trend-stat .ts-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+  .trend-stat .ts-val { font-size: 15px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+  .trend-stat .ts-sub { font-size: 10.5px; color: var(--muted); }
+  .trend-svg-wrap { width: 100%; overflow-x: auto; overflow-y: hidden; padding-bottom: 4px; }
+  .trend-svg-inner { position: relative; width: 100%; }
+  .trend-svg-inner svg { display: block; width: 100%; height: auto; }
+  .trend-tooltip {
+    position: absolute; top: 8px; z-index: 20;
+    background: rgba(15,23,42,.96); color: #fff;
+    padding: 9px 11px; border-radius: 9px;
+    font-size: 11.5px; line-height: 1.4;
+    box-shadow: 0 8px 22px rgba(15,23,42,.28);
+    pointer-events: none; min-width: 190px; max-width: 265px;
+    display: none;
+  }
+  .trend-tooltip .tt-date { font-weight: 800; font-size: 12px; border-bottom: 1px solid rgba(255,255,255,.16); padding-bottom: 4px; margin-bottom: 5px; display: flex; justify-content: space-between; gap: 10px; }
+  .trend-tooltip .tt-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11px; margin-top: 2px; }
+  .trend-tooltip .tt-name { display: inline-flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .trend-tooltip .tt-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; display: inline-block; }
+  .trend-tooltip .tt-val { font-weight: 700; white-space: nowrap; }
+
+  /* Matrix Daily Brand x Fluid */
+  .matrix-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .matrix-controls input { width: 200px; padding: 5px 9px; font-size: 11.5px; }
+  .matrix-controls select { width: 165px; padding: 5px 9px; font-size: 11.5px; }
+  @media (max-width: 560px) {
+    .matrix-controls input, .matrix-controls select { width: 100%; }
+  }
+  .matrix-wrap {
+    width: 100%; overflow-x: auto;
+    border: 1px solid var(--line-soft); border-radius: 9px;
+  }
+  table.matrix-tbl {
+    border-collapse: separate; border-spacing: 0;
+    font-size: 11.5px; width: 100%;
+  }
+  table.matrix-tbl th, table.matrix-tbl td {
+    padding: 7px 8px; border-bottom: 1px solid var(--line-soft);
+    text-align: right; white-space: nowrap; vertical-align: middle;
+  }
+  table.matrix-tbl th {
+    background: #f8fafc; font-size: 10px; text-transform: uppercase;
+    color: var(--muted); font-weight: 700; border-bottom: 1px solid var(--line);
+  }
+  table.matrix-tbl th.col-brand, table.matrix-tbl td.col-brand {
+    position: sticky; left: 0; z-index: 2;
+    text-align: left; min-width: 215px; max-width: 255px;
+    background: #fff; border-right: 1px solid var(--line);
+  }
+  table.matrix-tbl th.col-brand { background: #f8fafc; z-index: 3; }
+  table.matrix-tbl tbody tr { cursor: pointer; }
+  table.matrix-tbl tbody tr:hover td { background-color: #f8fafc; }
+  table.matrix-tbl tbody tr:hover td.col-brand { background-color: #f1f5f9; }
+  table.matrix-tbl tbody tr.row-active td.col-brand {
+    background: #eff6ff; border-left: 3px solid var(--blue);
+  }
+  table.matrix-tbl td.col-brand .b-name {
+    font-weight: 700; color: var(--navy);
+    white-space: normal; line-height: 1.25; font-size: 11.5px;
+  }
+  table.matrix-tbl td.col-brand .b-meta {
+    display: flex; align-items: center; gap: 5px; margin-top: 2px; flex-wrap: wrap;
+  }
+  .cat-chip {
+    display: inline-block; font-size: 9.5px; font-weight: 700;
+    padding: 1px 6px; border-radius: 999px;
+  }
+  .cat-Oil { background: var(--amber-l); color: #92400e; }
+  .cat-Grease { background: var(--green-l); color: #065f46; }
+  .cat-Coolant { background: var(--blue-l); color: #075985; }
+  .cat-Kosong { background: #e2e8f0; color: #475569; }
+  table.matrix-tbl td.m-cell { min-width: 54px; font-variant-numeric: tabular-nums; border-left: 1px solid #f1f5f9; }
+  table.matrix-tbl td.m-zero { color: #cbd5e1; }
+  table.matrix-tbl td.m-pos { color: var(--ink); font-weight: 700; }
+  table.matrix-tbl td.col-total { font-weight: 800; color: var(--navy); background: #f8fafc; border-left: 1px solid var(--line); }
+  table.matrix-tbl td.col-stat { color: #475569; font-size: 11px; background: #fcfdff; }
+  table.matrix-tbl td.col-spark { text-align: center; padding: 4px 6px; }
+  .spark-svg { display: inline-block; vertical-align: middle; }
+  table.matrix-tbl tfoot td {
+    background: #f1f5f9; font-weight: 800; color: var(--navy);
+    border-top: 2px solid var(--line); border-bottom: 0;
+  }
+  table.matrix-tbl tfoot td.col-brand { background: #f1f5f9; }
+
+  /* Tables */
+  .tbl-wrap { width: 100%; overflow-x: auto; }
+  table.tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.tbl th, table.tbl td { padding: 8px 9px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; }
+  table.tbl th { background: #f8fafc; font-size: 10.5px; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  table.tbl tr:hover td { background: #f8fafc; }
+
+  .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 820px) { .settings-grid { grid-template-columns: 1fr; } }
+
+  .check-row { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; margin: 6px 0; }
+  .check-row input[type="checkbox"] { width: auto; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo-box" id="brandLogoBox" title="PT Merdeka Mining Nusantara">
+        <img
+          id="brandLogoImg"
+          class="brand-logo-img"
+          alt="Logo PT Merdeka Mining Nusantara"
+          loading="eager"
+          decoding="async"
+          style="display:none;"
+        >
+        <svg
+          id="brandLogoSvg"
+          class="brand-logo-svg"
+          viewBox="0 0 368 156"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="Logo PT Merdeka Mining Nusantara"
+        >
+          <path d="M308 11 Q315 3 321 12 L332 26 Q324 22 319 29 L287 67 Q277 79 267 68 L258 56 Q266 60 271 53 Z" fill="#9b3b10"/>
+          <path d="M324 39 Q332 29 340 38 L349 50 Q341 47 336 54 L303 96 Q292 109 281 98 L271 85 Q279 88 284 81 Z" fill="#b5a664"/>
+          <path d="M346 51 C358 63 360 80 352 93 C345 103 331 101 327 90 C324 81 330 71 340 72 C347 73 351 64 346 51 Z" fill="#a6a8aa"/>
+          <text x="6" y="112" fill="#535a68" font-family="'Arial Rounded MT Bold','Nunito','Segoe UI',Arial,sans-serif" font-size="54" font-weight="800" letter-spacing="1">MERDEKA</text>
+          <text x="7" y="144" fill="#535a68" font-family="'Segoe UI',Arial,sans-serif" font-size="22.5" font-weight="400" textLength="256" lengthAdjust="spacing">MINING NUSANTARA</text>
+        </svg>
+      </div>
+      <div class="brand-divider" aria-hidden="true"></div>
+      <div class="brand-text">
+        <h1>Log Harian Fluida</h1>
+        <p>Oil, Grease &amp; Coolant</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <button type="button" class="sync-chip" id="btnSyncNow" onclick="syncInitData(true)" title="Sinkron ulang Master Data &amp; BMC">
+        <span class="sync-dot" id="syncDot"></span>
+        <span id="syncText">Sinkron...</span>
+      </button>
+      <div class="mode-switch" title="Tampilan Layout">
+        <button type="button" id="modeLaptop" onclick="setLayoutMode('laptop')">Laptop</button>
+        <button type="button" id="modeMobile" onclick="setLayoutMode('mobile')">HP</button>
+      </div>
+      <div class="nav-tabs">
+        <button type="button" id="tabInput" class="active" onclick="switchView('input')">📝 Input Harian</button>
+        <button type="button" id="tabSup" onclick="switchView('pengawas')">🛡️ Pengawas <span class="badge-count" id="navPendingBadge">0</span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div id="globalBanner" class="info-banner hidden"></div>
+
+  <!-- ==================== VIEW 1: INPUT HARIAN ==================== -->
+  <section id="viewInput">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>📋 Informasi Umum Pengisian</h2>
+          <div class="sub">Pilih Unit No untuk auto-sync Model &amp; referensi Brand Model Component (BMC)</div>
+        </div>
+        <span id="unitInfoPill" class="pill pill-blue hidden"></span>
+      </div>
+      <div class="card-body">
+        <div class="header-grid">
+          <div>
+            <label class="fl" for="fDate"><span>Tanggal <span class="req">*</span></span></label>
+            <input type="date" id="fDate">
+          </div>
+          <div>
+            <label class="fl" for="fShift"><span>Shift <span class="req">*</span></span></label>
+            <select id="fShift"></select>
+          </div>
+          <div>
+            <label class="fl" for="fStNo"><span>ST No <span class="req">*</span></span></label>
+            <select id="fStNo"></select>
+          </div>
+          <div>
+            <label class="fl" for="fUnitNo"><span>Unit No <span class="req">*</span></span></label>
+            <input type="text" id="fUnitNo" list="dlUnits" placeholder="Cari kode unit (cth: HT4071)" autocomplete="off">
+            <datalist id="dlUnits"></datalist>
+            <div class="hint" id="unitHint">Ketik atau pilih dari Populasi Unit</div>
+          </div>
+          <div>
+            <label class="fl" for="fModel"><span>Model Unit <span class="req">*</span></span></label>
+            <input type="text" id="fModel" placeholder="Otomatis dari Unit No">
+          </div>
+          <div>
+            <label class="fl" for="fLokasi"><span>Lokasi</span></label>
+            <input type="text" id="fLokasi" list="dlLokasi" placeholder="Pilih / ketik lokasi">
+            <datalist id="dlLokasi"></datalist>
+          </div>
+          <div>
+            <label class="fl" for="fSmu"><span>SMU / HM</span></label>
+            <input type="text" id="fSmu" inputmode="decimal" placeholder="Cth: 1250.5">
+          </div>
+          <div>
+            <label class="fl" for="fManpower"><span>Manpower <span class="req">*</span></span></label>
+            <input type="text" id="fManpower" list="dlManpower" placeholder="Pilih / ketik nama">
+            <datalist id="dlManpower"></datalist>
+          </div>
+          <div>
+            <label class="fl" for="fDriver"><span>Nama Driver (Opsional)</span></label>
+            <input type="text" id="fDriver" placeholder="Nama operator/driver">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>🛢️ Daftar Pemakaian Fluida</h2>
+          <div class="sub">Brand mengacu kolom <b>Brand Fluida (N)</b> Master Data &amp; spesifikasi BMC. Component, Brand &amp; Group bisa Otomatis atau Manual.</div>
+        </div>
+        <button type="button" class="btn btn-navy btn-sm" onclick="addItem()">+ Tambah Item</button>
+      </div>
+      <div class="card-body" id="itemsContainer"></div>
+    </div>
+
+    <div class="submit-bar">
+      <div class="submit-summary">
+        <span>Item: <b id="sumItems">0</b></span>
+        <span>Total Qty: <b id="sumQty">0 Ltr</b></span>
+        <span id="sumBmcInfo" style="color:#cbd5e1;font-size:11.5px;"></span>
+      </div>
+      <div class="submit-btns">
+        <button type="button" class="btn btn-ghost" onclick="resetForm()">Reset</button>
+        <button type="button" class="btn btn-primary" id="btnSubmitDraft" onclick="submitDraftForm()">Kirim ke Pending Approval</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 2: PANEL PENGAWAS ==================== -->
+  <section id="viewSup" class="hidden">
+    <!-- Setup Awal PIN (hanya tampil jika belum diatur di Script Properties) -->
+    <div id="supSetupCard" class="card pin-gate hidden">
+      <div class="card-head">
+        <h2>🔑 Setup Awal PIN Pengawas</h2>
+      </div>
+      <div class="card-body">
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">
+          PIN Pengawas belum diatur pada server. Buat PIN pertama kali di sini untuk mengaktifkan Panel Pengawas (setelah aktif, ubah PIN hanya bisa dilakukan setelah login atau lewat menu Google Sheets <b>⚙️ Log Fluida MMN</b>).
+        </p>
+        <div style="margin-bottom:10px;">
+          <label class="fl" for="setupName">Nama Pengawas</label>
+          <input type="text" id="setupName" placeholder="Cth: Waras Wahyudi">
+        </div>
+        <div style="margin-bottom:10px;">
+          <label class="fl" for="setupPin1">PIN Baru (min. 4 karakter)</label>
+          <div class="pin-wrap">
+            <input type="password" id="setupPin1" placeholder="••••••" autocomplete="new-password">
+            <button type="button" class="pin-eye" onclick="togglePinEye('setupPin1')">👁</button>
+          </div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <label class="fl" for="setupPin2">Konfirmasi PIN Baru</label>
+          <div class="pin-wrap">
+            <input type="password" id="setupPin2" placeholder="••••••" autocomplete="new-password">
+            <button type="button" class="pin-eye" onclick="togglePinEye('setupPin2')">👁</button>
+          </div>
+        </div>
+        <div id="setupErr" class="hint err" style="margin-bottom:10px;"></div>
+        <button type="button" class="btn btn-primary" style="width:100%;" id="btnSetupPin" onclick="doSetupPin()">Simpan PIN &amp; Masuk</button>
+      </div>
+    </div>
+
+    <!-- Login PIN Pengawas -->
+    <div id="supLoginCard" class="card pin-gate hidden">
+      <div class="card-head">
+        <h2>🛡️ Login Panel Pengawas</h2>
+      </div>
+      <div class="card-body">
+        <div style="margin-bottom:10px;">
+          <label class="fl" for="loginName">Nama Pengawas</label>
+          <input type="text" id="loginName" placeholder="Nama lengkap pengawas" autocomplete="username">
+        </div>
+        <div style="margin-bottom:12px;">
+          <label class="fl" for="loginPin">PIN Pengawas</label>
+          <div class="pin-wrap">
+            <input type="password" id="loginPin" placeholder="Masukkan PIN" autocomplete="current-password">
+            <button type="button" class="pin-eye" onclick="togglePinEye('loginPin')">👁</button>
+          </div>
+        </div>
+        <div id="loginErr" class="hint err" style="margin-bottom:10px;"></div>
+        <button type="button" class="btn btn-navy" style="width:100%;" id="btnLoginSup" onclick="doSupervisorLogin()">Masuk Panel Pengawas</button>
+        <details style="margin-top:12px;font-size:11.5px;color:var(--muted);">
+          <summary style="cursor:pointer;font-weight:700;color:#475569;">Lupa PIN atau tidak bisa masuk?</summary>
+          <div style="margin-top:6px;line-height:1.5;">
+1. Buka Google Sheets → menu <b>⚙️ Log Fluida MMN → Atur PIN Pengawas</b>.<br>
+2. Atau buka Apps Script → <b>Project Settings → Script Properties → SUPERVISOR_PIN</b>.<br>
+3. Jika baru memperbarui kode, lakukan <b>Deploy → Manage deployments → Edit → New version</b>.
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- Konten Panel Pengawas (setelah login) -->
+    <div id="supWorkspace" class="hidden">
+      <div class="sup-topbar">
+        <div class="sup-subtabs">
+          <button type="button" id="subTabPending" class="active" onclick="switchSupTab('pending')">
+            Pending Approval <span class="badge-count" id="supPendingBadge">0</span>
+          </button>
+          <button type="button" id="subTabDash" onclick="switchSupTab('dashboard')">Dashboard &amp; Grafik</button>
+          <button type="button" id="subTabSettings" onclick="switchSupTab('settings')">Pengaturan &amp; Sinkron</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="pill pill-blue" id="supUserPill">Pengawas</span>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="refreshSupervisorBundle()">↻ Muat Ulang</button>
+          <button type="button" class="btn btn-red btn-sm" onclick="logoutSupervisor()">Keluar</button>
+        </div>
+      </div>
+
+      <!-- Sub-tab 1: Pending -->
+      <div id="supPanelPending"></div>
+
+      <!-- Sub-tab 2: Dashboard -->
+      <div id="supPanelDash" class="hidden">
+        <div class="kpi-grid" id="dashKpis"></div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Filter Analisis Data</h2>
+            <div class="filter-meta">
+              <span class="pill pill-blue hidden" id="dashFilterBadge"></span>
+              <button type="button" class="btn btn-ghost btn-sm hidden" id="btnResetFilters" onclick="resetDashboardFilters()">Reset Filter</button>
+              <span class="sub" id="dashGenAt"></span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="filter-bar">
+              <div><label class="fl" for="fltMonth">Bulan</label><select id="fltMonth" onchange="renderDashboardCharts()"><option value="">Semua Bulan</option></select></div>
+              <div><label class="fl" for="fltShift">Shift</label><select id="fltShift" onchange="renderDashboardCharts()"><option value="">Semua Shift</option></select></div>
+              <div><label class="fl" for="fltCat">Kategori</label><select id="fltCat" onchange="renderDashboardCharts()"><option value="">Semua Kategori</option><option value="Oil">Oil</option><option value="Grease">Grease</option><option value="Coolant">Coolant</option><option value="Kosong">Kosong / Lainnya</option></select></div>
+              <div><label class="fl" for="fltAkt">Aktifitas</label><select id="fltAkt" onchange="renderDashboardCharts()"><option value="">Semua Aktifitas</option></select></div>
+              <div><label class="fl" for="fltBrand">Brand Fluida</label><select id="fltBrand" onchange="renderDashboardCharts()"><option value="">Semua Brand</option></select></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu Tren Pemakaian Harian -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>📈 Tren Pemakaian Harian (Ltr)</h2>
+              <div class="sub" id="dailyTrendSub">Arahkan kursor / ketuk batang atau titik tanggal untuk rincian setiap brand &amp; fluida</div>
+            </div>
+            <div class="trend-controls">
+              <div class="seg-group" title="Pengelompokan seri grafik">
+                <button type="button" id="btnTrendCat" class="active" onclick="setTrendMode('category')">Per Kategori</button>
+                <button type="button" id="btnTrendBrand" onclick="setTrendMode('brand')">Per Brand</button>
+              </div>
+              <div class="seg-group" title="Jenis tampilan grafik">
+                <button type="button" id="btnTrendBar" class="active" onclick="setTrendChartType('bar')">Batang</button>
+                <button type="button" id="btnTrendLine" onclick="setTrendChartType('line')">Garis</button>
+              </div>
+              <label class="trend-chk" title="Tampilkan tanggal kosong (0 L) di antara tanggal awal dan akhir">
+                <input type="checkbox" id="chkTrendGaps" checked onchange="toggleTrendFillGaps(this.checked)"> Tgl kosong
+              </label>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="trend-stats" id="dailyTrendStats"></div>
+            <div id="chartDailyTrend"></div>
+          </div>
+        </div>
+
+        <div class="chart-grid">
+          <div class="card">
+            <div class="card-head"><h2>Pemakaian per Bulan (Ltr)</h2></div>
+            <div class="card-body" id="chartMonthly"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Komposisi per Kategori</h2></div>
+            <div class="card-body" id="chartCat"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Top 10 Unit (Ltr)</h2></div>
+            <div class="card-body" id="chartUnits"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Top 10 Brand Fluida (Ltr)</h2></div>
+            <div class="card-body" id="chartFluids"></div>
+          </div>
+        </div>
+
+        <!-- Kartu Matriks Tren Harian per Brand & Fluida -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>📊 Matriks Tren Harian per Brand &amp; Fluida (Ltr)</h2>
+              <div class="sub">Klik baris brand untuk menyorot tren hariannya di grafik atas · Geser ke samping untuk seluruh tanggal</div>
+            </div>
+            <div class="matrix-controls">
+              <input type="text" id="matrixSearch" placeholder="Cari brand / fluida..." oninput="setMatrixSearch(this.value)">
+              <select id="matrixSort" onchange="setMatrixSort(this.value)">
+                <option value="total_desc">Urut: Total Terbesar</option>
+                <option value="peak_desc">Urut: Puncak Tertinggi</option>
+                <option value="name_asc">Urut: Nama A–Z</option>
+                <option value="cat_asc">Urut: Jenis Fluida</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body" id="dailyBrandMatrix"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>⚠️ Daftar Anomali Log Harian</h2>
+            <span class="sub" id="anomSubtitle"></span>
+          </div>
+          <div class="card-body tbl-wrap" id="dashAnomalies"></div>
+        </div>
+      </div>
+
+      <!-- Sub-tab 3: Pengaturan & Sinkron -->
+      <div id="supPanelSettings" class="hidden">
+        <div class="settings-grid">
+          <div class="card">
+            <div class="card-head"><h2>🔑 Ubah PIN Pengawas</h2></div>
+            <div class="card-body">
+              <div style="margin-bottom:10px;">
+                <label class="fl" for="chgPin1">PIN Baru (min. 4 karakter)</label>
+                <div class="pin-wrap">
+                  <input type="password" id="chgPin1" placeholder="••••••" autocomplete="new-password">
+                  <button type="button" class="pin-eye" onclick="togglePinEye('chgPin1')">👁</button>
+                </div>
+              </div>
+              <div style="margin-bottom:12px;">
+                <label class="fl" for="chgPin2">Konfirmasi PIN Baru</label>
+                <div class="pin-wrap">
+                  <input type="password" id="chgPin2" placeholder="••••••" autocomplete="new-password">
+                  <button type="button" class="pin-eye" onclick="togglePinEye('chgPin2')">👁</button>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary" id="btnSaveNewPin" onclick="saveNewPin()">Simpan PIN Baru</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>👥 Pembatasan Nama Pengawas</h2></div>
+            <div class="card-body">
+              <label class="fl" for="setAllowedNames">Daftar Nama (pisah koma; kosong = bebas)</label>
+              <textarea id="setAllowedNames" rows="3" placeholder="Cth: Waras Wahyudi, Nama Pengawas 2"></textarea>
+              <div class="hint" style="margin-bottom:10px;">Jika diisi, hanya nama yang tercantum yang dapat masuk Panel Pengawas.</div>
+              <button type="button" class="btn btn-navy" id="btnSaveNames" onclick="saveAllowedNames()">Simpan Pengaturan Nama</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>🔄 Sinkronisasi Brand Model Component (BMC) → Master Data</h2>
+            <span class="sub" id="bmcDiffSummary"></span>
+          </div>
+          <div class="card-body">
+            <div id="bmcOnlyList" style="margin-bottom:10px;font-size:12px;"></div>
+            <label class="check-row"><input type="checkbox" id="chkSyncBrand" checked> Tambahkan Brand Fluida baru dari BMC ke Kolom N (Master Data)</label>
+            <label class="check-row"><input type="checkbox" id="chkSyncGroup" checked> Tambahkan Group turunan baru dari BMC ke Kolom K (Master Data)</label>
+            <label class="check-row"><input type="checkbox" id="chkSyncComp"> Tambahkan nama Component mentah BMC ke Kolom L (opsional)</label>
+            <div style="margin-top:10px;">
+              <button type="button" class="btn btn-green" id="btnRunSyncBmc" onclick="runSyncMasterFromBmc()">Jalankan Sinkronisasi Sekarang</button>
+            </div>
+            <hr style="border:0;border-top:1px solid var(--line);margin:14px 0;">
+            <div style="font-size:11.5px;font-weight:700;margin-bottom:6px;">Status Koneksi Sheet:</div>
+            <div id="sheetsInfoBox" class="tbl-wrap"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Datalist global untuk mode Manual -->
+<datalist id="dlBrandFluida"></datalist>
+<datalist id="dlGroup"></datalist>
+<datalist id="dlComponent"></datalist>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  const RAW_INITIAL_MODE = '<?= initialMode ?>';
+  const RAW_INITIAL_VIEW = '<?= initialView ?>';
+  const GAS_TAG_PREFIX = '<' + '?=';
+  const INITIAL_MODE = RAW_INITIAL_MODE.indexOf(GAS_TAG_PREFIX) === -1 ? RAW_INITIAL_MODE.trim() : '';
+  const INITIAL_VIEW = RAW_INITIAL_VIEW.indexOf(GAS_TAG_PREFIX) === -1 ? RAW_INITIAL_VIEW.trim() : '';
+  const HAS_GAS = (typeof google !== 'undefined' && google.script && google.script.run);
+
+  // ==================== KONFIGURASI LOGO RESMI MMN ====================
+  // Biarkan kosong '' untuk memakai logo SVG bawaan.
+  // Untuk file PNG asli, isi salah satu:
+  // - Google Drive : 'https://drive.google.com/thumbnail?id=FILE_ID_DRIVE&sz=w400'
+  // - Base64 PNG   : 'data:image/png;base64,ISI_BASE64_DI_SINI'
+  const MMN_LOGO_URL = '';
+
+  function applyBrandLogo() {
+    const img = document.getElementById('brandLogoImg');
+    const svg = document.getElementById('brandLogoSvg');
+    if (!img || !svg) return;
+
+    const url = String(MMN_LOGO_URL || '').trim();
+    if (!url) {
+      handleLogoError();
+      return;
+    }
+    img.onload = function () {
+      svg.style.display = 'none';
+      img.style.display = 'block';
+    };
+    img.onerror = handleLogoError;
+    img.src = url;
+    if (img.complete && img.naturalWidth > 0) {
+      svg.style.display = 'none';
+      img.style.display = 'block';
+    }
+  }
+
+  function handleLogoError() {
+    const img = document.getElementById('brandLogoImg');
+    const svg = document.getElementById('brandLogoSvg');
+    if (!img || !svg) return;
+    img.style.display = 'none';
+    svg.style.display = 'block';
+  }
+
+  let INIT = {
+    units: [], shift: ['Day', 'Night'], stNo: [], lokasi: [], manpower: [],
+    group: [], component: [], jenisFluida: ['Oil', 'Grease', 'Coolant'],
+    aktifitas: ['Top Up', 'Service', 'Repair'],
+    brandFluida: [], bmcOnlyBrands: [], bmcSpecs: [],
+    componentMap: {}, modelMap: {}, pendingCount: 0,
+    pinConfigured: false, serverDate: '', syncAt: ''
+  };
+  let UNIT_MAP = {};
+  let MODEL_MAP_NORM = {};
+  let COMP_MAP_NORM = {};
+  let BRAND_CANON_MAP = {};
+  let items = [];
+  let itemSeq = 1;
+  let supAuth = null; // { name, pin } hanya di memori sesi
+  let supBundle = null;
+  let activeView = 'input';
+  let activeSupTab = 'pending';
+  let syncBusy = false;
+  let lastRefSignature = '';
+  let lastHeaderSig = {};
+  let deferredItemsRerender = false;
+  let deferredRefSync = false;
+
+  // State untuk Tren Harian & Matriks Brand
+  let trendState = {
+    mode: 'category',     // 'category' | 'brand'
+    chartType: 'bar',     // 'bar' | 'line'
+    fillGaps: true,
+    search: '',
+    sort: 'total_desc'
+  };
+  let _trendRenderCache = null;
+  let _matrixRowsCache = [];
+
+  const CAT_COLORS = {
+    Oil: '#d97706',
+    Grease: '#059669',
+    Coolant: '#0284c7',
+    Kosong: '#94a3b8'
+  };
+  const CAT_RGB = {
+    Oil: '217,119,6',
+    Grease: '5,150,105',
+    Coolant: '2,132,199',
+    Kosong: '100,116,139'
+  };
+  const BRAND_PALETTE = [
+    '#0284c7', '#d97706', '#059669', '#7c3aed',
+    '#dc2626', '#0f766e', '#db2777', '#4f46e5',
+    '#ca8a04', '#0891b2'
+  ];
+  const MONTH_SHORT_ID = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  const MONTH_MAP_IN = {
+    jan: 1, januari: 1, january: 1,
+    feb: 2, februari: 2, february: 2,
+    mar: 3, maret: 3, march: 3,
+    apr: 4, april: 4,
+    mei: 5, may: 5,
+    jun: 6, juni: 6, june: 6,
+    jul: 7, juli: 7, july: 7,
+    agu: 8, agt: 8, aug: 8, agustus: 8, august: 8,
+    sep: 9, sept: 9, september: 9,
+    okt: 10, oct: 10, oktober: 10, october: 10,
+    nov: 11, nop: 11, november: 11,
+    des: 12, dec: 12, desember: 12, december: 12
+  };
+
+  // ==================== UTILITAS ====================
+
+  function esc(v) {
+    return String(v === null || v === undefined ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function normKey(v) {
+    return String(v === null || v === undefined ? '' : v).trim().toUpperCase().replace(/\s+/g, ' ');
+  }
+  function normFluidKey(v) {
+    return String(v === null || v === undefined ? '' : v)
+      .trim().toUpperCase().replace(/,+$/g, '').replace(/\s*\/\s*/g, '/').replace(/[,\s]+/g, ' ').trim();
+  }
+  function parseDec(v) {
+    if (typeof v === 'number') return isFinite(v) ? v : NaN;
+    let s = String(v || '').trim().replace(/\s+/g, '');
+    if (!s || !/^-?[\d.,]+$/.test(s)) return NaN;
+    if (/^-?\d+[.,]$/.test(s)) s = s.slice(0, -1);
+    if (s.includes('.') && s.includes(',')) {
+      s = s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+    } else if (s.includes(',')) {
+      s = (s.match(/,/g) || []).length > 1 ? s.replace(/,/g, '') : s.replace(',', '.');
+    }
+    const n = Number(s);
+    return isFinite(n) ? n : NaN;
+  }
+  function fmtNum(n) {
+    const v = Number(n);
+    return isFinite(v) ? v.toLocaleString('id-ID', { maximumFractionDigits: 2 }) : '0';
+  }
+  function fmtAxisNum(n) {
+    const v = Number(n);
+    if (!isFinite(v)) return '0';
+    if (v >= 1000) return (Math.round(v / 100) / 10).toLocaleString('id-ID') + 'k';
+    return v.toLocaleString('id-ID', { maximumFractionDigits: 1 });
+  }
+  function showToast(msg, type) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = 'toast ' + (type || '');
+    el.style.display = 'block';
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = 'none'; }, 3800);
+  }
+  function setGlobalBanner(html, kind) {
+    const el = document.getElementById('globalBanner');
+    if (!html) { el.classList.add('hidden'); return; }
+    el.className = 'info-banner ' + (kind || '');
+    el.innerHTML = html;
+  }
+  function togglePinEye(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.type = el.type === 'password' ? 'text' : 'password';
+  }
+  function callGas(fn, args) {
+    return new Promise((resolve, reject) => {
+      if (!HAS_GAS) {
+        reject(new Error('Preview lokal: hubungkan ke Web App Google Apps Script.'));
+        return;
+      }
+      const runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(err => {
+        reject(new Error((err && err.message) ? err.message : String(err)));
+      });
+      runner[fn].apply(runner, args || []);
+    });
+  }
+  function computeRefSignature(data) {
+    return JSON.stringify([
+      data.units || [],
+      data.group || [],
+      data.component || [],
+      data.jenisFluida || [],
+      data.aktifitas || [],
+      data.brandFluida || [],
+      data.bmcOnlyBrands || [],
+      data.bmcSpecs || [],
+      data.componentMap || {},
+      data.modelMap || {}
+    ]);
+  }
+  function isFocusInsideItems() {
+    const wrap = document.getElementById('itemsContainer');
+    return Boolean(wrap && document.activeElement && wrap.contains(document.activeElement));
+  }
+  function flushDeferredItemsRender() {
+    if (!deferredItemsRerender) return;
+    if (isFocusInsideItems()) return;
+    deferredItemsRerender = false;
+    const doSync = deferredRefSync;
+    deferredRefSync = false;
+    if (doSync) {
+      items.forEach(it => syncItemDerived(it, false, false));
+    }
+    renderItems();
+  }
+
+  // ==================== UTILITAS TANGGAL & SUMBU GRAFIK ====================
+
+  function parseToIsoDate(str) {
+    const s = String(str || '').trim();
+    if (!s) return '';
+    // Format ISO YYYY-MM-DD
+    const mIso = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (mIso) {
+      const m = parseInt(mIso[2], 10);
+      const d = parseInt(mIso[3], 10);
+      if (m >= 1 && m <= 12 && d >= 1 && d <= 31) {
+        return mIso[1] + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+      }
+    }
+    // Format dd-MMM-yy / dd MMM yyyy
+    const mTxt = s.match(/^(\d{1,2})[\s\-\/]+([A-Za-z]+)[\s\-\/]+(\d{2,4})/);
+    if (mTxt) {
+      const d = parseInt(mTxt[1], 10);
+      const mo = MONTH_MAP_IN[mTxt[2].toLowerCase()];
+      let y = parseInt(mTxt[3], 10);
+      if (y < 100) y += 2000;
+      if (mo && d >= 1 && d <= 31) {
+        return String(y) + '-' + String(mo).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+      }
+    }
+    // Format dd/MM/yyyy (default Indonesia)
+    const mSlash = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+    if (mSlash) {
+      let a = parseInt(mSlash[1], 10);
+      let b = parseInt(mSlash[2], 10);
+      let y = parseInt(mSlash[3], 10);
+      if (y < 100) y += 2000;
+      let d = a, mo = b;
+      if (b > 12 && a <= 12) { mo = a; d = b; }
+      if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) {
+        return String(y) + '-' + String(mo).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+      }
+    }
+    return '';
+  }
+
+  function extractDateMeta(dateObj, monthObj, fallbackIdx) {
+    const idxPad = String(fallbackIdx || 0).padStart(4, '0');
+    if (!dateObj) {
+      return { key: 'unknown-' + idxPad, shortLabel: '-', fullLabel: '-', isIso: false };
+    }
+    let rawKey = '';
+    let rawFull = '';
+    let rawShort = '';
+    let isoKey = '';
+
+    if (typeof dateObj === 'string') {
+      rawKey = dateObj.trim();
+      rawFull = rawKey;
+      isoKey = parseToIsoDate(rawKey);
+    } else if (typeof dateObj === 'object') {
+      rawKey = String(dateObj.key || dateObj.dateKey || dateObj.iso || dateObj.date || dateObj.k || '').trim();
+      rawFull = String(dateObj.label || dateObj.dateLabel || dateObj.fullLabel || dateObj.text || dateObj.l || rawKey).trim();
+      rawShort = String(dateObj.shortLabel || dateObj.short || dateObj.s || '').trim();
+
+      isoKey = parseToIsoDate(rawKey) || parseToIsoDate(rawFull);
+
+      if (!isoKey && monthObj && monthObj.key && /^\d{4}-\d{2}$/.test(monthObj.key)) {
+        const dayCandidate = dateObj.day !== undefined ? dateObj.day : dateObj.d;
+        if (dayCandidate !== undefined && dayCandidate !== null && /^\d{1,2}$/.test(String(dayCandidate).trim())) {
+          const dn = parseInt(String(dayCandidate).trim(), 10);
+          if (dn >= 1 && dn <= 31) {
+            isoKey = monthObj.key + '-' + String(dn).padStart(2, '0');
+          }
+        }
+      }
+
+      if (!rawKey && !rawFull && !rawShort && !isoKey) {
+        const altKey = Object.keys(dateObj).find(k =>
+          k !== 'mIdx' && dateObj[k] !== null && dateObj[k] !== undefined && String(dateObj[k]).trim() !== ''
+        );
+        if (altKey) {
+          const val = String(dateObj[altKey]).trim();
+          const pIso = parseToIsoDate(val);
+          if (pIso) {
+            isoKey = pIso;
+          } else if (monthObj && monthObj.key && /^\d{4}-\d{2}$/.test(monthObj.key) && /^\d{1,2}$/.test(val)) {
+            const dn = parseInt(val, 10);
+            if (dn >= 1 && dn <= 31) isoKey = monthObj.key + '-' + String(dn).padStart(2, '0');
+          } else {
+            rawFull = val;
+          }
+        }
+      }
+    }
+
+    let shortLabel = rawShort;
+    let fullLabel = rawFull;
+    if (isoKey) {
+      const p = isoKey.split('-');
+      const y = p[0];
+      const mo = parseInt(p[1], 10);
+      const d = parseInt(p[2], 10);
+      const mName = MONTH_SHORT_ID[mo - 1] || p[1];
+      if (!shortLabel || /^\d{4}-\d{2}-\d{2}/.test(shortLabel)) shortLabel = String(d).padStart(2, '0') + ' ' + mName;
+      if (!fullLabel || /^\d{4}-\d{2}-\d{2}/.test(fullLabel)) fullLabel = String(d).padStart(2, '0') + ' ' + mName + ' ' + y;
+      return { key: isoKey, shortLabel: shortLabel, fullLabel: fullLabel, isIso: true };
+    }
+
+    const fallbackKey = (monthObj && monthObj.key ? monthObj.key + '|' : '') + (rawKey || rawFull || ('idx-' + idxPad));
+    return {
+      key: fallbackKey,
+      shortLabel: shortLabel || fullLabel || ('Tgl #' + (fallbackIdx + 1)),
+      fullLabel: fullLabel || shortLabel || ('Tgl #' + (fallbackIdx + 1)),
+      isIso: false
+    };
+  }
+
+  function buildContinuousDates(activeMetas, fillGaps) {
+    const sorted = activeMetas.slice().sort((a, b) => a.key.localeCompare(b.key));
+    if (!fillGaps || sorted.length < 2) return sorted;
+    if (!sorted.every(x => x.isIso)) return sorted;
+
+    const toUtc = k => {
+      const p = k.split('-');
+      return Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+    };
+    const minMs = toUtc(sorted[0].key);
+    const maxMs = toUtc(sorted[sorted.length - 1].key);
+    const diffDays = Math.round((maxMs - minMs) / 86400000);
+    if (diffDays <= 0 || diffDays > 62) return sorted;
+
+    const out = [];
+    for (let ms = minMs; ms <= maxMs; ms += 86400000) {
+      const dt = new Date(ms);
+      const y = dt.getUTCFullYear();
+      const mo = dt.getUTCMonth() + 1;
+      const d = dt.getUTCDate();
+      const key = String(y) + '-' + String(mo).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+      const mName = MONTH_SHORT_ID[mo - 1];
+      out.push({
+        key: key,
+        shortLabel: String(d).padStart(2, '0') + ' ' + mName,
+        fullLabel: String(d).padStart(2, '0') + ' ' + mName + ' ' + y,
+        isIso: true
+      });
+    }
+    return out;
+  }
+
+  function calcYAxis(maxVal) {
+    if (!maxVal || maxVal <= 0) return { max: 40, steps: [0, 10, 20, 30, 40] };
+    const roughStep = maxVal / 4;
+    const exp = Math.floor(Math.log10(roughStep));
+    const base = Math.pow(10, exp);
+    const frac = roughStep / base;
+    let stepFrac;
+    if (frac <= 1) stepFrac = 1;
+    else if (frac <= 2) stepFrac = 2;
+    else if (frac <= 2.5) stepFrac = 2.5;
+    else if (frac <= 5) stepFrac = 5;
+    else stepFrac = 10;
+    const step = stepFrac * base;
+    const max = Math.ceil(maxVal / step) * step;
+    const steps = [];
+    for (let v = 0; v <= max + step * 0.001; v += step) {
+      steps.push(Math.round(v * 100) / 100);
+    }
+    return { max: max, steps: steps };
+  }
+
+  function buildSparklineSvg(vals, color) {
+    const n = vals.length;
+    if (!n) return '';
+    const w = 72, h = 22, pad = 2.5;
+    const max = Math.max(1, ...vals);
+    if (n === 1) {
+      const cy = vals[0] > 0 ? pad + (h - pad * 2) * (1 - vals[0] / max) : h - pad;
+      return '<svg class="spark-svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '">' +
+        '<line x1="' + pad + '" y1="' + (h - pad) + '" x2="' + (w - pad) + '" y2="' + (h - pad) + '" stroke="#e2e8f0" stroke-width="1"/>' +
+        '<circle cx="' + (w / 2) + '" cy="' + cy.toFixed(1) + '" r="3" fill="' + color + '"/>' +
+      '</svg>';
+    }
+    const pts = vals.map((v, i) => {
+      const x = pad + (i / (n - 1)) * (w - pad * 2);
+      const y = pad + (h - pad * 2) * (1 - (v / max));
+      return x.toFixed(1) + ',' + y.toFixed(1);
+    });
+    const lastX = pad + (w - pad * 2);
+    const lastY = pad + (h - pad * 2) * (1 - (vals[n - 1] / max));
+    const areaPts = pts.join(' ') + ' ' + lastX.toFixed(1) + ',' + (h - pad).toFixed(1) + ' ' + pad.toFixed(1) + ',' + (h - pad).toFixed(1);
+    return '<svg class="spark-svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '">' +
+      '<polygon points="' + areaPts + '" fill="' + color + '" fill-opacity="0.14"/>' +
+      '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + color + '" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>' +
+      (vals[n - 1] > 0 ? '<circle cx="' + lastX.toFixed(1) + '" cy="' + lastY.toFixed(1) + '" r="2.2" fill="' + color + '"/>' : '') +
+    '</svg>';
+  }
+
+  // ==================== LAYOUT & NAV ====================
+
+  function setLayoutMode(mode) {
+    document.body.classList.toggle('mode-mobile', mode === 'mobile');
+    document.getElementById('modeMobile').classList.toggle('active', mode === 'mobile');
+    document.getElementById('modeLaptop').classList.toggle('active', mode !== 'mobile');
+  }
+
+  function switchView(view) {
+    activeView = view;
+    const isSup = view === 'pengawas';
+    document.getElementById('viewInput').classList.toggle('hidden', isSup);
+    document.getElementById('viewSup').classList.toggle('hidden', !isSup);
+    document.getElementById('tabInput').classList.toggle('active', !isSup);
+    document.getElementById('tabSup').classList.toggle('active', isSup);
+    if (isSup) updateSupervisorGateUI();
+    else flushDeferredItemsRender();
+  }
+
+  function switchSupTab(tab) {
+    activeSupTab = tab;
+    ['pending', 'dashboard', 'settings'].forEach(t => {
+      const btnId = t === 'pending' ? 'subTabPending' : (t === 'dashboard' ? 'subTabDash' : 'subTabSettings');
+      const panelId = t === 'pending' ? 'supPanelPending' : (t === 'dashboard' ? 'supPanelDash' : 'supPanelSettings');
+      document.getElementById(btnId).classList.toggle('active', tab === t);
+      document.getElementById(panelId).classList.toggle('hidden', tab !== t);
+    });
+    if (tab === 'dashboard') renderDashboardCharts();
+    if (tab === 'settings') renderSettingsInfo();
+  }
+
+  // ==================== INIT & AUTO-SYNC ====================
+
+  function rebuildLookupMaps() {
+    UNIT_MAP = {};
+    (INIT.units || []).forEach(u => { UNIT_MAP[normKey(u.code)] = u; });
+
+    MODEL_MAP_NORM = {};
+    Object.keys(INIT.modelMap || {}).forEach(k => { MODEL_MAP_NORM[normKey(k)] = INIT.modelMap[k]; });
+
+    COMP_MAP_NORM = {};
+    Object.keys(INIT.componentMap || {}).forEach(k => { COMP_MAP_NORM[normKey(k)] = INIT.componentMap[k]; });
+
+    BRAND_CANON_MAP = {};
+    (INIT.brandFluida || []).forEach(b => { BRAND_CANON_MAP[normFluidKey(b)] = b; });
+  }
+
+  function applyInitDataToDOM(isFirstLoad, opts) {
+    const forceRender = Boolean(opts && opts.forceRender);
+    const nextRefSig = computeRefSignature(INIT);
+    const refChanged = isFirstLoad || forceRender || (nextRefSig !== lastRefSignature);
+    lastRefSignature = nextRefSig;
+
+    rebuildLookupMaps();
+    document.getElementById('navPendingBadge').textContent = String(INIT.pendingCount || 0);
+    document.getElementById('supPendingBadge').textContent = String(INIT.pendingCount || 0);
+
+    const fDate = document.getElementById('fDate');
+    if (isFirstLoad || !fDate.value) {
+      fDate.value = INIT.serverDate || new Date().toISOString().slice(0, 10);
+    }
+
+    fillSelect('fShift', INIT.shift, '-- Shift --', forceRender);
+    fillSelect('fStNo', INIT.stNo, '-- ST No --', forceRender);
+
+    fillDatalist('dlUnits', (INIT.units || []).map(u => ({ v: u.code, l: (u.model || '') + (u.brand ? ' · ' + u.brand : '') })), forceRender);
+    fillDatalist('dlLokasi', (INIT.lokasi || []).map(x => ({ v: x })), forceRender);
+    fillDatalist('dlManpower', (INIT.manpower || []).map(x => ({ v: x })), forceRender);
+    fillDatalist('dlBrandFluida', getAllBrandOptions().map(x => ({ v: x.val, l: x.note })), forceRender);
+    fillDatalist('dlGroup', (INIT.group || []).map(x => ({ v: x })), forceRender);
+    fillDatalist('dlComponent', (INIT.component || []).map(x => ({ v: x })), forceRender);
+
+    if (refChanged) {
+      if (!forceRender && !isFirstLoad && isFocusInsideItems()) {
+        deferredItemsRerender = true;
+        deferredRefSync = true;
+      } else {
+        items.forEach(it => syncItemDerived(it, false, false));
+        renderItems();
+        deferredItemsRerender = false;
+        deferredRefSync = false;
+      }
+    }
+
+    renderSettingsInfo();
+    if (activeView === 'pengawas' && !supAuth) updateSupervisorGateUI();
+  }
+
+  function fillSelect(id, list, placeholder, force) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const arr = list || [];
+    const sig = JSON.stringify([placeholder, arr]);
+    if (!force && lastHeaderSig[id] === sig) return;
+    if (!force && document.activeElement === el) return;
+    lastHeaderSig[id] = sig;
+
+    const prev = el.value;
+    let html = '<option value="">' + esc(placeholder) + '</option>';
+    arr.forEach(v => {
+      html += '<option value="' + esc(v) + '">' + esc(v) + '</option>';
+    });
+    el.innerHTML = html;
+    const match = prev ? arr.find(v => normKey(v) === normKey(prev)) : '';
+    el.value = match || '';
+  }
+
+  function fillDatalist(id, arr, force) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const list = arr || [];
+    const sig = JSON.stringify(list);
+    if (!force && lastHeaderSig[id] === sig) return;
+    lastHeaderSig[id] = sig;
+    el.innerHTML = list.map(x =>
+      '<option value="' + esc(x.v) + '">' + (x.l ? esc(x.l) : '') + '</option>'
+    ).join('');
+  }
+
+  function getAllBrandOptions() {
+    const out = [];
+    (INIT.brandFluida || []).forEach(b => out.push({ val: b, src: 'master', note: 'Master Data' }));
+    (INIT.bmcOnlyBrands || []).forEach(b => out.push({ val: b, src: 'bmc', note: 'BMC (belum di Kolom N)' }));
+    return out;
+  }
+
+  async function syncInitData(showMsg) {
+    if (syncBusy) return;
+    syncBusy = true;
+    const dot = document.getElementById('syncDot');
+    const txt = document.getElementById('syncText');
+    dot.className = 'sync-dot busy';
+    txt.textContent = 'Sinkron...';
+
+    if (!HAS_GAS) {
+      dot.className = 'sync-dot err';
+      txt.textContent = 'Mode Preview';
+      setGlobalBanner('<span>Mode Preview Lokal: deploy <b>Code.gs</b> &amp; <b>Index.html</b> di Google Apps Script agar terhubung langsung ke Google Sheets.</span>');
+      syncBusy = false;
+      return;
+    }
+
+    try {
+      const data = await callGas('getInitData');
+      const first = !INIT.serverDate;
+      INIT = data;
+      applyInitDataToDOM(first, { forceRender: Boolean(showMsg) });
+      dot.className = 'sync-dot';
+      txt.textContent = 'Sync ' + (data.syncAt || 'OK');
+      setGlobalBanner('');
+      if (showMsg) showToast('Master Data & BMC tersinkron (' + (data.brandFluida || []).length + ' brand, ' + (data.group || []).length + ' group).', 'ok');
+    } catch (e) {
+      dot.className = 'sync-dot err';
+      txt.textContent = 'Gagal Sync';
+      if (showMsg) showToast('Gagal sinkron: ' + e.message, 'err');
+    } finally {
+      syncBusy = false;
+    }
+  }
+
+  // ==================== BMC & GROUP AUTO-SYNC ENGINE ====================
+
+  function resolveBmcModel(rawModel) {
+    const mk = normKey(rawModel);
+    if (!mk) return '';
+    if (MODEL_MAP_NORM[mk]) return normKey(MODEL_MAP_NORM[mk]);
+    const specs = INIT.bmcSpecs || [];
+    const exact = specs.find(s => s && s.model && normKey(s.model) === mk);
+    if (exact) return normKey(exact.model);
+    const partial = specs.find(s => {
+      if (!s || !s.model) return false;
+      const sm = normKey(s.model);
+      return sm && (mk.indexOf(sm) !== -1 || sm.indexOf(mk) !== -1);
+    });
+    return partial ? normKey(partial.model) : '';
+  }
+
+  function getBmcRowsForModel(rawModel) {
+    const target = resolveBmcModel(rawModel);
+    if (!target) return [];
+    return (INIT.bmcSpecs || []).filter(s => s && s.model && normKey(s.model) === target);
+  }
+
+  function findBmcSpec(rawModel, comp) {
+    const rows = getBmcRowsForModel(rawModel);
+    if (!rows.length || !comp) return null;
+    const ck = normKey(comp);
+    const compLow = String(comp || '').toLowerCase();
+    const mapped = COMP_MAP_NORM[ck] ? normKey(COMP_MAP_NORM[ck]) : '';
+
+    if (mapped) {
+      const hit = rows.find(r => normKey(r.component) === mapped);
+      if (hit) return hit;
+    }
+    const exact = rows.find(r => normKey(r.component) === ck);
+    if (exact) return exact;
+
+    const kwRules = [
+      [/engine/, /engine/],
+      [/transmis/, /transmis/],
+      [/hydraulic|\bhyd\b/, /hydraulic/],
+      [/radiator|cool/, /cool/],
+      [/grease|autolube|niple|track/, /grease/],
+      [/drop ?box/, /dropbox|drop box/],
+      [/diff.*fr|front axle/, /front axle|differential fr/],
+      [/diff.*rr|rear axle/, /rear axle|differential rr/],
+      [/diff.*(cent|mid)|inter axle/, /inter axle|center/],
+      [/final drive/, /final drive/],
+      [/swing/, /swing/],
+      [/brake|rem/, /brake/],
+      [/steering/, /steering/],
+      [/\bhub\b/, /\bhub\b/],
+      [/damper/, /damper/],
+      [/tandem/, /tandem/],
+      [/circle/, /circle/]
+    ];
+    for (let i = 0; i < kwRules.length; i++) {
+      if (kwRules[i][0].test(compLow)) {
+        const hit = rows.find(r => kwRules[i][1].test(String(r.component || '').toLowerCase()));
+        if (hit) return hit;
+      }
+    }
+    return null;
+  }
+
+  function inferJenis(comp, brand) {
+    const c = String(comp || '').toLowerCase();
+    const b = String(brand || '').toLowerCase();
+    if (b.includes('coolant') || b.includes('vcs') || b.includes('llc') || c.includes('cool') || c.includes('radiator')) return 'Coolant';
+    if (b.includes('grease') || b.includes('hdx-2') || c.includes('grease') || c.includes('autolube') || c.includes('niple') || c.includes('track')) return 'Grease';
+    return 'Oil';
+  }
+
+  function deriveGroupClient(comp, jenis, hasBrand) {
+    const jLow = String(jenis || '').trim().toLowerCase();
+    const cLow = String(comp || '').trim().toLowerCase();
+    if (jLow === 'grease' || jLow === 'gemuk') return pickMasterGroup('GREASE');
+    if (jLow === 'coolant' || jLow === 'radiator') return pickMasterGroup('COOLING SYSTEM');
+
+    const rules = [
+      [/engine/, 'ENGINE'],
+      [/transmis/, 'TRANSMISSION'],
+      [/hydraulic|\bhyd\b/, 'HYDRAULIC'],
+      [/dropbox|drop box/, 'DROPBOX'],
+      [/differential center|center diff|inter axle|middle/, 'DIFFERENTIAL CENTER'],
+      [/differential|\bdiff\b/, 'DIFFERENTIAL'],
+      [/tandem/, 'TANDEM DRIVE'],
+      [/circle reverse/, 'CIRCLE REVERSE'],
+      [/damper/, 'DAMPER'],
+      [/\bhub\b/, 'HUB'],
+      [/axle/, 'AXLE'],
+      [/final drive|travel reduction/, 'FINAL DRIVE'],
+      [/swing/, 'SWING'],
+      [/brake|rem/, 'BRAKE'],
+      [/steering|kemudi/, 'STEERING'],
+      [/cool|radiator/, 'COOLING SYSTEM'],
+      [/grease|autolube|niple|track/, 'GREASE'],
+      [/pto/, 'PTO'],
+      [/gear|reduc/, 'GEARBOX'],
+      [/compressor/, 'COMPRESSOR']
+    ];
+    for (let i = 0; i < rules.length; i++) {
+      if (rules[i][0].test(cLow)) return pickMasterGroup(rules[i][1]);
+    }
+    const cNorm = normKey(comp);
+    if (cNorm) return pickMasterGroup(cNorm);
+    if (jLow === 'oil' && hasBrand) return pickMasterGroup('OIL');
+    return '';
+  }
+
+  function pickMasterGroup(target) {
+    const hit = (INIT.group || []).find(g => normKey(g) === normKey(target));
+    return hit ? hit : normKey(target);
+  }
+
+  function syncItemDerived(it, forceJenis, resetAutoBrand) {
+    const model = document.getElementById('fModel').value.trim();
+    const ctxKey = normKey(model) + '|' + normKey(it.component);
+    const ctxChanged = (it._lastBmcContext !== undefined && it._lastBmcContext !== ctxKey);
+    it._lastBmcContext = ctxKey;
+
+    const bmc = findBmcSpec(model, it.component);
+    it._bmcMatch = bmc;
+
+    if (it.brandMode === 'auto') {
+      if (bmc && bmc.spec) {
+        if (resetAutoBrand || ctxChanged || it._brandSource !== 'user') {
+          it.brand = BRAND_CANON_MAP[normFluidKey(bmc.spec)] || bmc.spec;
+          it._brandSource = 'bmc';
+          if (it._errs) delete it._errs.brand;
+        }
+      } else if (
+        resetAutoBrand ||
+        ctxChanged ||
+        it._brandSource === 'bmc' ||
+        !it.brand ||
+        !getAllBrandOptions().some(x => normFluidKey(x.val) === normFluidKey(it.brand))
+      ) {
+        it.brand = '';
+        it._brandSource = '';
+      }
+    }
+
+    if (forceJenis || !it.jenis) {
+      if (it.component || it.brand) {
+        it.jenis = inferJenis(it.component, it.brand);
+      } else if (!it.jenis) {
+        it.jenis = 'Oil';
+      }
+    }
+
+    if (it.groupMode === 'auto') {
+      it.group = deriveGroupClient(it.component, it.jenis, Boolean(it.brand));
+    }
+  }
+
+  // ==================== HEADER UNIT AUTO-SYNC & LISTENERS ====================
+
+  ['fDate', 'fShift', 'fStNo', 'fUnitNo', 'fModel', 'fSmu', 'fManpower'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', () => el.classList.remove('err'));
+    el.addEventListener('change', () => el.classList.remove('err'));
+  });
+
+  document.getElementById('fUnitNo').addEventListener('input', handleUnitChange);
+  document.getElementById('fUnitNo').addEventListener('change', handleUnitChange);
+  document.getElementById('fModel').addEventListener('input', () => {
+    delete document.getElementById('fModel').dataset.autoFilled;
+  });
+  document.getElementById('fModel').addEventListener('change', () => {
+    items.forEach(it => syncItemDerived(it, true, true));
+    renderItems();
+  });
+
+  document.getElementById('itemsContainer').addEventListener('focusout', () => {
+    setTimeout(() => {
+      if (!isFocusInsideItems()) flushDeferredItemsRender();
+    }, 0);
+  });
+
+  document.getElementById('loginPin').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); doSupervisorLogin(); }
+  });
+  document.getElementById('setupPin2').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); doSetupPin(); }
+  });
+
+  function handleUnitChange() {
+    const raw = document.getElementById('fUnitNo').value.trim();
+    const u = UNIT_MAP[normKey(raw)];
+    const hint = document.getElementById('unitHint');
+    const pill = document.getElementById('unitInfoPill');
+    const fModel = document.getElementById('fModel');
+
+    if (u) {
+      fModel.value = u.model || '';
+      fModel.dataset.autoFilled = '1';
+      fModel.classList.remove('err');
+      const bmcRows = getBmcRowsForModel(u.model);
+      hint.className = 'hint ok';
+      hint.textContent = 'Unit terdaftar' + (bmcRows.length ? ' · ' + bmcRows.length + ' spek BMC siap auto-sync' : ' · belum ada tabel BMC untuk model ini');
+      pill.textContent = (u.brand ? u.brand + ' · ' : '') + (u.type || u.model) + (u.status ? ' (' + u.status + ')' : '');
+      pill.classList.remove('hidden');
+      items.forEach(it => syncItemDerived(it, true, true));
+      renderItems();
+    } else if (raw) {
+      if (fModel.dataset.autoFilled === '1') {
+        fModel.value = '';
+        delete fModel.dataset.autoFilled;
+        items.forEach(it => syncItemDerived(it, true, true));
+        renderItems();
+      }
+      hint.className = 'hint warn';
+      hint.textContent = 'Unit belum terdaftar di Populasi Unit — isi Model secara manual.';
+      pill.classList.add('hidden');
+    } else {
+      if (fModel.dataset.autoFilled === '1') {
+        fModel.value = '';
+        delete fModel.dataset.autoFilled;
+      }
+      hint.className = 'hint';
+      hint.textContent = 'Ketik atau pilih dari Populasi Unit';
+      pill.classList.add('hidden');
+      items.forEach(it => syncItemDerived(it, true, true));
+      renderItems();
+    }
+  }
+
+  // ==================== ITEM CARDS RENDER & EVENTS ====================
+
+  function createEmptyItem() {
+    return {
+      uid: itemSeq++,
+      componentMode: 'auto',
+      component: '',
+      jenis: 'Oil',
+      brandMode: 'auto',
+      brand: '',
+      groupMode: 'auto',
+      group: '',
+      qty: '',
+      aktifitas: (INIT.aktifitas && INIT.aktifitas.includes('Top Up')) ? 'Top Up' : ((INIT.aktifitas && INIT.aktifitas[0]) || ''),
+      remarks: '',
+      _bmcMatch: null,
+      _brandSource: '',
+      _lastBmcContext: undefined,
+      _errs: {}
+    };
+  }
+
+  function addItem(copyFrom) {
+    let it;
+    if (copyFrom) {
+      it = Object.assign({}, copyFrom, {
+        uid: itemSeq++,
+        _errs: {}
+      });
+      syncItemDerived(it, false, false);
+    } else {
+      it = createEmptyItem();
+      syncItemDerived(it, true, false);
+    }
+    items.push(it);
+    renderItems();
+  }
+
+  function duplicateItem(uid) {
+    const src = items.find(x => x.uid === uid);
+    if (src) addItem(src);
+  }
+
+  function removeItem(uid) {
+    if (items.length <= 1) {
+      showToast('Minimal harus ada 1 item fluida.', 'err');
+      return;
+    }
+    items = items.filter(x => x.uid !== uid);
+    renderItems();
+  }
+
+  function setFieldMode(uid, field, mode) {
+    const it = items.find(x => x.uid === uid);
+    if (!it) return;
+    it[field + 'Mode'] = mode;
+    if (mode === 'auto') {
+      if (field === 'brand') it._brandSource = '';
+      syncItemDerived(it, field === 'component' || field === 'brand', field === 'brand' || field === 'component');
+    }
+    renderItems();
+  }
+
+  function updateItemVal(uid, field, val, shouldRerender, domEl) {
+    const it = items.find(x => x.uid === uid);
+    if (!it) return;
+    it[field] = val;
+
+    if (it._errs && it._errs[field]) {
+      const stillBad = (field === 'qty')
+        ? !(isFinite(parseDec(val)) && parseDec(val) > 0)
+        : !String(val || '').trim();
+      if (!stillBad) {
+        delete it._errs[field];
+        if (domEl) domEl.classList.remove('err');
+      }
+    }
+
+    if (field === 'component') {
+      syncItemDerived(it, true, true);
+    } else if (field === 'brand') {
+      it._brandSource = String(val || '').trim() ? 'user' : '';
+      if (val) {
+        it.jenis = inferJenis(it.component, val);
+        if (it._errs) delete it._errs.jenis;
+      }
+      if (it.groupMode === 'auto') it.group = deriveGroupClient(it.component, it.jenis, Boolean(it.brand));
+    } else if (field === 'jenis') {
+      if (it.groupMode === 'auto') it.group = deriveGroupClient(it.component, it.jenis, Boolean(it.brand));
+    }
+
+    if (shouldRerender) {
+      renderItems();
+    } else {
+      updateSummaryBar();
+    }
+  }
+
+  function applyBmcQty(uid) {
+    const it = items.find(x => x.uid === uid);
+    if (!it || !it._bmcMatch || !it._bmcMatch.qty) return;
+    it.qty = it._bmcMatch.qty;
+    if (it._errs) delete it._errs.qty;
+    renderItems();
+  }
+
+  function renderItems() {
+    const model = document.getElementById('fModel').value.trim();
+    const bmcModelRows = getBmcRowsForModel(model);
+    const wrap = document.getElementById('itemsContainer');
+
+    const bmcCompList = [];
+    const seenRec = {};
+    bmcModelRows.forEach(r => {
+      if (!r || !r.component) return;
+      const ck = normKey(r.component);
+      if (!seenRec[ck]) { seenRec[ck] = true; bmcCompList.push(r.component); }
+    });
+
+    const masterComps = INIT.component || [];
+    const jenisOpts = INIT.jenisFluida || ['Oil', 'Grease', 'Coolant'];
+    const aktOpts = INIT.aktifitas || ['Top Up', 'Service', 'Repair'];
+    const masterB = INIT.brandFluida || [];
+    const bmcExtra = INIT.bmcOnlyBrands || [];
+    const allBrands = getAllBrandOptions();
+
+    wrap.innerHTML = items.map((it, idx) => {
+      const bmc = it._bmcMatch;
+      const errs = it._errs || {};
+      const statusBadge = bmc
+        ? '<span class="pill pill-ok">AUTO · BMC' + (bmc.qty ? ' (Ref ' + esc(bmc.qty) + ' Ltr)' : '') + '</span>'
+        : (it.brandMode === 'manual' || it.groupMode === 'manual' || it.componentMode === 'manual')
+          ? '<span class="pill pill-warn">Mode Manual</span>'
+          : '<span class="pill pill-blue">Master Data</span>';
+
+      let compHtml = '';
+      if (it.componentMode === 'auto') {
+        let compSelUsed = false;
+        let opts = '<option value="">-- Pilih Component --</option>';
+        const compInLists = masterComps.some(c => normKey(c) === normKey(it.component)) ||
+                            bmcCompList.some(c => normKey(c) === normKey(it.component));
+        if (it.component && !compInLists) {
+          opts += '<option value="' + esc(it.component) + '" selected>' + esc(it.component) + ' (Manual)</option>';
+          compSelUsed = true;
+        }
+        if (masterComps.length) {
+          opts += '<optgroup label="Master Data (Kolom L)">' + masterComps.map(c => {
+            const sel = !compSelUsed && normKey(it.component) === normKey(c);
+            if (sel) compSelUsed = true;
+            return '<option value="' + esc(c) + '"' + (sel ? ' selected' : '') + '>' + esc(c) + '</option>';
+          }).join('') + '</optgroup>';
+        }
+        if (bmcCompList.length) {
+          opts += '<optgroup label="Komponen BMC (' + esc(model) + ')">' + bmcCompList.map(c => {
+            const sel = !compSelUsed && normKey(it.component) === normKey(c);
+            if (sel) compSelUsed = true;
+            return '<option value="' + esc(c) + '"' + (sel ? ' selected' : '') + '>' + esc(c) + '</option>';
+          }).join('') + '</optgroup>';
+        }
+        compHtml = '<select data-uid="' + it.uid + '" data-field="component" onchange="updateItemVal(' + it.uid + ',\'component\',this.value,true,this)">' + opts + '</select>';
+      } else {
+        compHtml = '<input type="text" data-uid="' + it.uid + '" data-field="component" list="dlComponent" value="' + esc(it.component) + '" placeholder="Ketik component manual" oninput="updateItemVal(' + it.uid + ',\'component\',this.value,false,this)" onchange="updateItemVal(' + it.uid + ',\'component\',this.value,true,this)">';
+      }
+
+      let brandHtml = '';
+      const brandErrCls = errs.brand ? ' class="err"' : '';
+      if (it.brandMode === 'auto') {
+        let brandSelUsed = false;
+        let opts = '<option value="">-- Pilih Brand Fluida --</option>';
+        if (it.brand && !allBrands.some(x => normFluidKey(x.val) === normFluidKey(it.brand))) {
+          opts += '<option value="' + esc(it.brand) + '" selected>' + esc(it.brand) + ' (BMC)</option>';
+          brandSelUsed = true;
+        }
+        if (masterB.length) {
+          opts += '<optgroup label="Master Data — Brand Fluida (Kolom N)">' + masterB.map(b => {
+            const sel = !brandSelUsed && normFluidKey(it.brand) === normFluidKey(b);
+            if (sel) brandSelUsed = true;
+            return '<option value="' + esc(b) + '"' + (sel ? ' selected' : '') + '>' + esc(b) + '</option>';
+          }).join('') + '</optgroup>';
+        }
+        if (bmcExtra.length) {
+          opts += '<optgroup label="Tambahan BMC (belum di Kolom N)">' + bmcExtra.map(b => {
+            const sel = !brandSelUsed && normFluidKey(it.brand) === normFluidKey(b);
+            if (sel) brandSelUsed = true;
+            return '<option value="' + esc(b) + '"' + (sel ? ' selected' : '') + '>' + esc(b) + '</option>';
+          }).join('') + '</optgroup>';
+        }
+        brandHtml = '<select' + brandErrCls + ' data-uid="' + it.uid + '" data-field="brand" onchange="updateItemVal(' + it.uid + ',\'brand\',this.value,true,this)">' + opts + '</select>';
+      } else {
+        brandHtml = '<input type="text"' + brandErrCls + ' data-uid="' + it.uid + '" data-field="brand" list="dlBrandFluida" value="' + esc(it.brand) + '" placeholder="Ketik brand fluida manual" oninput="updateItemVal(' + it.uid + ',\'brand\',this.value,false,this)" onchange="updateItemVal(' + it.uid + ',\'brand\',this.value,true,this)">';
+      }
+
+      const brandHint = errs.brand
+        ? '<div class="hint err">Brand Fluida wajib diisi.</div>'
+        : (bmc
+          ? '<div class="hint ok">Match BMC: ' + esc(bmc.component) + ' → ' + esc(bmc.rawSpec) + (bmc.inMaster ? '' : ' (belum di Master N)') + '</div>'
+          : (it.brandMode === 'auto' && it.component && model ? '<div class="hint warn">Belum ada padanan BMC untuk model/komponen ini — pilih manual.</div>' : ''));
+
+      let groupHtml = '';
+      if (it.groupMode === 'auto') {
+        groupHtml = '<input type="text" class="readonly" readonly data-uid="' + it.uid + '" data-field="group" value="' + esc(it.group) + '" placeholder="Otomatis dari Component">';
+      } else {
+        groupHtml = '<input type="text" data-uid="' + it.uid + '" data-field="group" list="dlGroup" value="' + esc(it.group) + '" placeholder="Pilih / ketik group" oninput="updateItemVal(' + it.uid + ',\'group\',this.value,false,this)">';
+      }
+
+      const jenisErrCls = errs.jenis ? ' class="err"' : '';
+      const qtyErrCls = errs.qty ? ' class="err"' : '';
+      const aktErrCls = errs.aktifitas ? ' class="err"' : '';
+
+      return '<div class="item-card">' +
+        '<div class="item-card-top">' +
+          '<div class="item-num"><span class="num">#' + (idx + 1) + '</span> Item Fluida ' + statusBadge + '</div>' +
+          '<div class="item-actions">' +
+            '<button type="button" class="btn btn-ghost btn-sm" onclick="duplicateItem(' + it.uid + ')">Duplikat</button>' +
+            '<button type="button" class="btn btn-red btn-sm" onclick="removeItem(' + it.uid + ')">Hapus</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="item-row-1">' +
+          '<div>' +
+            '<label class="fl"><span>Component</span>' +
+              '<span class="mini-seg">' +
+                '<button type="button" class="' + (it.componentMode === 'auto' ? 'active' : '') + '" onclick="setFieldMode(' + it.uid + ',\'component\',\'auto\')">Otomatis</button>' +
+                '<button type="button" class="' + (it.componentMode === 'manual' ? 'active manual' : '') + '" onclick="setFieldMode(' + it.uid + ',\'component\',\'manual\')">Manual</button>' +
+              '</span>' +
+            '</label>' + compHtml +
+          '</div>' +
+          '<div>' +
+            '<label class="fl"><span>Jenis <span class="req">*</span></span></label>' +
+            '<select' + jenisErrCls + ' data-uid="' + it.uid + '" data-field="jenis" onchange="updateItemVal(' + it.uid + ',\'jenis\',this.value,true,this)">' +
+              '<option value="">-- Pilih --</option>' +
+              jenisOpts.map(j => '<option value="' + esc(j) + '"' + (normKey(it.jenis) === normKey(j) ? ' selected' : '') + '>' + esc(j) + '</option>').join('') +
+            '</select>' +
+            (errs.jenis ? '<div class="hint err">Pilih jenis fluida.</div>' : '') +
+          '</div>' +
+          '<div>' +
+            '<label class="fl"><span>Brand Fluida <span class="req">*</span></span>' +
+              '<span class="mini-seg">' +
+                '<button type="button" class="' + (it.brandMode === 'auto' ? 'active' : '') + '" onclick="setFieldMode(' + it.uid + ',\'brand\',\'auto\')">Otomatis</button>' +
+                '<button type="button" class="' + (it.brandMode === 'manual' ? 'active manual' : '') + '" onclick="setFieldMode(' + it.uid + ',\'brand\',\'manual\')">Manual</button>' +
+              '</span>' +
+            '</label>' + brandHtml + brandHint +
+          '</div>' +
+          '<div>' +
+            '<label class="fl"><span>Group</span>' +
+              '<span class="mini-seg">' +
+                '<button type="button" class="' + (it.groupMode === 'auto' ? 'active' : '') + '" onclick="setFieldMode(' + it.uid + ',\'group\',\'auto\')">Otomatis</button>' +
+                '<button type="button" class="' + (it.groupMode === 'manual' ? 'active manual' : '') + '" onclick="setFieldMode(' + it.uid + ',\'group\',\'manual\')">Manual</button>' +
+              '</span>' +
+            '</label>' + groupHtml +
+          '</div>' +
+        '</div>' +
+        '<div class="item-row-2">' +
+          '<div>' +
+            '<label class="fl"><span>Qty (Ltr) <span class="req">*</span></span></label>' +
+            '<input type="text"' + qtyErrCls + ' data-uid="' + it.uid + '" data-field="qty" inputmode="decimal" value="' + esc(it.qty) + '" placeholder="Cth: 24" oninput="updateItemVal(' + it.uid + ',\'qty\',this.value,false,this)">' +
+            (errs.qty
+              ? '<div class="hint err">Qty harus angka &gt; 0.</div>'
+              : (bmc && bmc.qty ? '<div class="hint">Ref BMC: ' + esc(bmc.qty) + ' Ltr <button type="button" class="link-btn" onclick="applyBmcQty(' + it.uid + ')">Pakai</button></div>' : '')) +
+          '</div>' +
+          '<div>' +
+            '<label class="fl"><span>Aktifitas <span class="req">*</span></span></label>' +
+            '<select' + aktErrCls + ' data-uid="' + it.uid + '" data-field="aktifitas" onchange="updateItemVal(' + it.uid + ',\'aktifitas\',this.value,false,this)">' +
+              '<option value="">-- Pilih --</option>' +
+              aktOpts.map(a => '<option value="' + esc(a) + '"' + (normKey(it.aktifitas) === normKey(a) ? ' selected' : '') + '>' + esc(a) + '</option>').join('') +
+            '</select>' +
+            (errs.aktifitas ? '<div class="hint err">Pilih aktifitas.</div>' : '') +
+          '</div>' +
+          '<div>' +
+            '<label class="fl"><span>Remarks</span></label>' +
+            '<input type="text" data-uid="' + it.uid + '" data-field="remarks" value="' + esc(it.remarks) + '" placeholder="Catatan tambahan (opsional)" oninput="updateItemVal(' + it.uid + ',\'remarks\',this.value,false,this)">' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    updateSummaryBar();
+  }
+
+  function updateSummaryBar() {
+    let total = 0;
+    let bmcMatched = 0;
+    items.forEach(it => {
+      const q = parseDec(it.qty);
+      if (isFinite(q) && q > 0) total += q;
+      if (it._bmcMatch) bmcMatched++;
+    });
+    document.getElementById('sumItems').textContent = String(items.length);
+    document.getElementById('sumQty').textContent = fmtNum(total) + ' Ltr';
+    document.getElementById('sumBmcInfo').textContent = bmcMatched ? ('Auto-match BMC: ' + bmcMatched + '/' + items.length + ' item') : '';
+  }
+
+  function clearHeaderErrors() {
+    ['fDate', 'fShift', 'fStNo', 'fUnitNo', 'fModel', 'fSmu', 'fManpower'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('err');
+    });
+  }
+
+  function validateForm() {
+    clearHeaderErrors();
+    const errors = [];
+    let firstTarget = null;
+
+    const checkHeader = (id, label, validator) => {
+      const el = document.getElementById(id);
+      const val = el ? el.value.trim() : '';
+      const ok = validator ? validator(val) : Boolean(val);
+      if (!ok && el) {
+        el.classList.add('err');
+        errors.push(label);
+        if (!firstTarget) firstTarget = { type: 'header', el: el };
+      }
+    };
+
+    checkHeader('fDate', 'Tanggal wajib diisi');
+    checkHeader('fShift', 'Shift wajib dipilih');
+    checkHeader('fStNo', 'ST No wajib dipilih');
+    checkHeader('fUnitNo', 'Unit No wajib diisi');
+    checkHeader('fModel', 'Model Unit wajib diisi');
+    checkHeader('fSmu', 'SMU / HM harus berupa angka >= 0', v => {
+      if (!v) return true;
+      const n = parseDec(v);
+      return isFinite(n) && n >= 0;
+    });
+    checkHeader('fManpower', 'Manpower wajib diisi');
+
+    if (!items.length) {
+      errors.push('Minimal harus ada 1 item fluida');
+    } else {
+      items.forEach((it, idx) => {
+        const itemErrs = {};
+        const num = idx + 1;
+        if (!String(it.jenis || '').trim()) {
+          itemErrs.jenis = true;
+          errors.push('Item #' + num + ': Jenis wajib dipilih');
+          if (!firstTarget) firstTarget = { type: 'item', uid: it.uid, field: 'jenis' };
+        }
+        if (!String(it.brand || '').trim()) {
+          itemErrs.brand = true;
+          errors.push('Item #' + num + ': Brand Fluida wajib diisi');
+          if (!firstTarget) firstTarget = { type: 'item', uid: it.uid, field: 'brand' };
+        }
+        const q = parseDec(it.qty);
+        if (!isFinite(q) || q <= 0) {
+          itemErrs.qty = true;
+          errors.push('Item #' + num + ': Qty harus angka lebih dari 0');
+          if (!firstTarget) firstTarget = { type: 'item', uid: it.uid, field: 'qty' };
+        }
+        if (!String(it.aktifitas || '').trim()) {
+          itemErrs.aktifitas = true;
+          errors.push('Item #' + num + ': Aktifitas wajib dipilih');
+          if (!firstTarget) firstTarget = { type: 'item', uid: it.uid, field: 'aktifitas' };
+        }
+        it._errs = itemErrs;
+      });
+    }
+
+    return { errors: errors, firstTarget: firstTarget };
+  }
+
+  function focusFirstError(target) {
+    if (!target) return;
+    let el = null;
+    if (target.type === 'header') {
+      el = target.el;
+    } else if (target.type === 'item') {
+      el = document.querySelector('#itemsContainer [data-uid="' + target.uid + '"][data-field="' + target.field + '"]');
+    }
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => { try { el.focus({ preventScroll: true }); } catch (_) { el.focus(); } }, 120);
+    }
+  }
+
+  function resetForm() {
+    clearHeaderErrors();
+    ['fUnitNo', 'fModel', 'fLokasi', 'fSmu', 'fDriver'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    delete document.getElementById('fModel').dataset.autoFilled;
+    document.getElementById('unitInfoPill').classList.add('hidden');
+    document.getElementById('unitHint').className = 'hint';
+    document.getElementById('unitHint').textContent = 'Ketik atau pilih dari Populasi Unit';
+    items = [createEmptyItem()];
+    deferredItemsRerender = false;
+    deferredRefSync = false;
+    renderItems();
+  }
+
+  async function submitDraftForm() {
+    const check = validateForm();
+    if (check.errors.length) {
+      renderItems();
+      const extra = check.errors.length > 1 ? ' (+' + (check.errors.length - 1) + ' isian lainnya)' : '';
+      showToast(check.errors[0] + extra, 'err');
+      focusFirstError(check.firstTarget);
+      return;
+    }
+
+    const payload = {
+      date: document.getElementById('fDate').value,
+      shift: document.getElementById('fShift').value,
+      stNo: document.getElementById('fStNo').value,
+      lokasi: document.getElementById('fLokasi').value.trim(),
+      unitNo: document.getElementById('fUnitNo').value.trim(),
+      model: document.getElementById('fModel').value.trim(),
+      smu: document.getElementById('fSmu').value.trim(),
+      manpower: document.getElementById('fManpower').value.trim(),
+      namaDriver: document.getElementById('fDriver').value.trim(),
+      items: items.map(it => ({
+        componentMode: it.componentMode,
+        component: String(it.component || '').trim(),
+        brandMode: it.brandMode,
+        brand: String(it.brand || '').trim(),
+        jenis: it.jenis,
+        groupMode: it.groupMode,
+        group: String(it.group || '').trim(),
+        qty: String(it.qty || '').trim(),
+        aktifitas: it.aktifitas,
+        remarks: String(it.remarks || '').trim()
+      }))
+    };
+
+    const btn = document.getElementById('btnSubmitDraft');
+    btn.disabled = true;
+    btn.textContent = 'Mengirim...';
+    try {
+      const res = await callGas('submitDraft', [payload]);
+      INIT.pendingCount = res.pendingCount;
+      document.getElementById('navPendingBadge').textContent = String(res.pendingCount || 0);
+      document.getElementById('supPendingBadge').textContent = String(res.pendingCount || 0);
+      showToast('Berhasil dikirim (' + res.count + ' item) ke Pending Approval.', 'ok');
+      resetForm();
+    } catch (e) {
+      showToast('Gagal kirim: ' + e.message, 'err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Kirim ke Pending Approval';
+    }
+  }
+
+  // ==================== PANEL PENGAWAS & SETTING PIN ====================
+
+  function updateSupervisorGateUI() {
+    const setupCard = document.getElementById('supSetupCard');
+    const loginCard = document.getElementById('supLoginCard');
+    const workspace = document.getElementById('supWorkspace');
+
+    if (supAuth) {
+      setupCard.classList.add('hidden');
+      loginCard.classList.add('hidden');
+      workspace.classList.remove('hidden');
+      document.getElementById('supUserPill').textContent = '👤 ' + supAuth.name;
+      return;
+    }
+
+    workspace.classList.add('hidden');
+    if (INIT.pinConfigured) {
+      setupCard.classList.add('hidden');
+      loginCard.classList.remove('hidden');
+    } else {
+      loginCard.classList.add('hidden');
+      setupCard.classList.remove('hidden');
+    }
+  }
+
+  async function doSetupPin() {
+    const name = document.getElementById('setupName').value.trim();
+    const p1 = document.getElementById('setupPin1').value.trim();
+    const p2 = document.getElementById('setupPin2').value.trim();
+    const errEl = document.getElementById('setupErr');
+    errEl.textContent = '';
+
+    if (!name) { errEl.textContent = 'Nama Pengawas wajib diisi.'; return; }
+    if (p1.length < 4) { errEl.textContent = 'PIN minimal 4 karakter.'; return; }
+    if (p1 !== p2) { errEl.textContent = 'Konfirmasi PIN tidak cocok.'; return; }
+
+    const btn = document.getElementById('btnSetupPin');
+    btn.disabled = true;
+    try {
+      await callGas('setupInitialSupervisorPin', [name, p1, p2]);
+      INIT.pinConfigured = true;
+      supAuth = { name: name, pin: p1 };
+      document.getElementById('setupPin1').value = '';
+      document.getElementById('setupPin2').value = '';
+      showToast('PIN Pengawas berhasil dibuat!', 'ok');
+      updateSupervisorGateUI();
+      await refreshSupervisorBundle();
+    } catch (e) {
+      errEl.textContent = e.message;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function doSupervisorLogin() {
+    const name = document.getElementById('loginName').value.trim();
+    const pin = document.getElementById('loginPin').value.trim();
+    const errEl = document.getElementById('loginErr');
+    errEl.textContent = '';
+
+    if (!name || !pin) {
+      errEl.textContent = 'Nama Pengawas dan PIN wajib diisi.';
+      return;
+    }
+    const btn = document.getElementById('btnLoginSup');
+    btn.disabled = true;
+    btn.textContent = 'Memeriksa...';
+    try {
+      const auth = { name: name, pin: pin };
+      const bundle = await callGas('getSupervisorBundle', [auth]);
+      supAuth = auth;
+      supBundle = bundle;
+      document.getElementById('loginPin').value = '';
+      updateSupervisorGateUI();
+      renderSupervisorBundle();
+      switchSupTab(activeSupTab);
+      showToast('Selamat datang, ' + name + '.', 'ok');
+    } catch (e) {
+      errEl.textContent = e.message;
+      if (e.message.toLowerCase().includes('belum diatur')) {
+        INIT.pinConfigured = false;
+        updateSupervisorGateUI();
+      }
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Masuk Panel Pengawas';
+    }
+  }
+
+  function logoutSupervisor() {
+    supAuth = null;
+    supBundle = null;
+    updateSupervisorGateUI();
+  }
+
+  async function refreshSupervisorBundle() {
+    if (!supAuth) return;
+    try {
+      const bundle = await callGas('getSupervisorBundle', [supAuth]);
+      supBundle = bundle;
+      renderSupervisorBundle();
+      showToast('Panel Pengawas diperbarui.', 'ok');
+    } catch (e) {
+      showToast('Gagal memuat: ' + e.message, 'err');
+    }
+  }
+
+  function renderSupervisorBundle() {
+    if (!supBundle) return;
+    const pend = supBundle.pending || { totalPending: 0, days: [] };
+    INIT.pendingCount = pend.totalPending || 0;
+    document.getElementById('navPendingBadge').textContent = String(INIT.pendingCount);
+    document.getElementById('supPendingBadge').textContent = String(INIT.pendingCount);
+
+    if (supBundle.settings) {
+      document.getElementById('setAllowedNames').value = supBundle.settings.allowedNames || '';
+    }
+
+    renderPendingPanel(pend);
+    populateDashboardFilters();
+    if (activeSupTab === 'dashboard') renderDashboardCharts();
+    renderSettingsInfo();
+  }
+
+  function renderPendingPanel(pend) {
+    const el = document.getElementById('supPanelPending');
+    if (!pend.days || !pend.days.length) {
+      el.innerHTML = '<div class="card"><div class="card-body" style="text-align:center;color:var(--muted);padding:26px;">Tidak ada data berstatus Pending saat ini.</div></div>';
+      return;
+    }
+
+    const masterBrandKeys = {};
+    (INIT.brandFluida || []).forEach(b => { masterBrandKeys[normFluidKey(b)] = true; });
+    const masterGroupKeys = {};
+    (INIT.group || []).forEach(g => { masterGroupKeys[normKey(g)] = true; });
+
+    el.innerHTML = pend.days.map((day, dayIdx) => {
+      const rows = (day.items || []).map(it => {
+        const bNew = it.brand && !masterBrandKeys[normFluidKey(it.brand)];
+        const gNew = it.group && !masterGroupKeys[normKey(it.group)];
+        return '<tr>' +
+          '<td><b>' + esc(it.tempId) + '</b><br><span style="color:var(--muted);font-size:10.5px;">' + esc(it.shift) + ' · ' + esc(it.stNo) + '</span></td>' +
+          '<td><b>' + esc(it.unitNo) + '</b><br><span style="color:var(--muted);font-size:10.5px;">' + esc(it.model) + '</span></td>' +
+          '<td>' + esc(it.component || '-') + '</td>' +
+          '<td>' + esc(it.group || '-') + (gNew ? ' <span class="pill pill-warn">Manual</span>' : '') + '</td>' +
+          '<td>' + esc(it.brand) + (bNew ? ' <span class="pill pill-warn">Baru</span>' : '') + '<br><span style="color:var(--muted);font-size:10.5px;">' + esc(it.jenis) + '</span></td>' +
+          '<td><b>' + fmtNum(it.qty) + ' L</b></td>' +
+          '<td>' + esc(it.aktifitas) + (it.remarks ? '<br><span style="color:var(--muted);font-size:10.5px;">' + esc(it.remarks) + '</span>' : '') + '</td>' +
+          '<td>' + esc(it.manpower) + '</td>' +
+          '<td><button type="button" class="btn btn-red btn-sm" data-temp-id="' + esc(it.tempId) + '" onclick="doRejectItem(this.dataset.tempId, this)">Tolak</button></td>' +
+        '</tr>';
+      }).join('');
+
+      const chkId = 'chkVer_' + dayIdx;
+      return '<div class="card">' +
+        '<div class="card-head">' +
+          '<div><h2>📅 ' + esc(day.dateLabel) + '</h2><div class="sub">' + day.itemCount + ' item · Total ' + fmtNum(day.totalQty) + ' Ltr</div></div>' +
+          '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+            '<label class="check-row" style="margin:0;"><input type="checkbox" id="' + chkId + '"> Data sudah diverifikasi</label>' +
+            '<button type="button" class="btn btn-green btn-sm" data-date-key="' + esc(day.dateKey) + '" data-chk-id="' + chkId + '" onclick="doApproveDate(this.dataset.dateKey, this.dataset.chkId, this)">Approve Tanggal Ini</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="card-body tbl-wrap">' +
+          '<table class="tbl"><thead><tr><th>ID</th><th>Unit</th><th>Component</th><th>Group</th><th>Brand / Jenis</th><th>Qty</th><th>Aktifitas</th><th>Manpower</th><th>Aksi</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  async function doApproveDate(dateKey, chkId, btnEl) {
+    const chk = document.getElementById(chkId);
+    if (!chk || !chk.checked) {
+      showToast('Centang verifikasi terlebih dahulu sebelum approve.', 'err');
+      return;
+    }
+    if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Memproses...'; }
+    try {
+      const res = await callGas('approveByDate', [dateKey, true, supAuth]);
+      showToast('Berhasil approve ' + res.count + ' item ke Log Harian.', 'ok');
+      await refreshSupervisorBundle();
+    } catch (e) {
+      showToast('Gagal approve: ' + e.message, 'err');
+      if (btnEl) { btnEl.disabled = false; btnEl.textContent = 'Approve Tanggal Ini'; }
+    }
+  }
+
+  async function doRejectItem(tempId, btnEl) {
+    const reason = prompt('Alasan menolak item ' + tempId + ':', 'Data perlu diperbaiki');
+    if (reason === null) return;
+    if (btnEl) { btnEl.disabled = true; btnEl.textContent = '...'; }
+    try {
+      await callGas('rejectItem', [tempId, reason, supAuth]);
+      showToast('Item ' + tempId + ' ditolak.', 'ok');
+      await refreshSupervisorBundle();
+    } catch (e) {
+      showToast('Gagal menolak: ' + e.message, 'err');
+      if (btnEl) { btnEl.disabled = false; btnEl.textContent = 'Tolak'; }
+    }
+  }
+
+  // ==================== DASHBOARD CHARTS & TREN HARIAN ====================
+
+  function setTrendMode(mode) {
+    trendState.mode = mode;
+    document.getElementById('btnTrendCat').classList.toggle('active', mode === 'category');
+    document.getElementById('btnTrendBrand').classList.toggle('active', mode === 'brand');
+    renderDashboardCharts();
+  }
+
+  function setTrendChartType(type) {
+    trendState.chartType = type;
+    document.getElementById('btnTrendBar').classList.toggle('active', type === 'bar');
+    document.getElementById('btnTrendLine').classList.toggle('active', type === 'line');
+    renderDashboardCharts();
+  }
+
+  function toggleTrendFillGaps(checked) {
+    trendState.fillGaps = Boolean(checked);
+    renderDashboardCharts();
+  }
+
+  function setMatrixSearch(val) {
+    trendState.search = String(val || '').trim().toLowerCase();
+    renderMatrixOnly();
+  }
+
+  function setMatrixSort(val) {
+    trendState.sort = val || 'total_desc';
+    renderMatrixOnly();
+  }
+
+  function resetDashboardFilters() {
+    ['fltMonth', 'fltShift', 'fltCat', 'fltAkt', 'fltBrand'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    renderDashboardCharts();
+  }
+
+  function toggleBrandFilter(brandName) {
+    const el = document.getElementById('fltBrand');
+    if (!el) return;
+    el.value = (el.value === brandName) ? '' : brandName;
+    renderDashboardCharts();
+    const chartEl = document.getElementById('chartDailyTrend');
+    if (chartEl && el.value) {
+      chartEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function populateDashboardFilters() {
+    const d = (supBundle && supBundle.chart) ? supBundle.chart.dicts : null;
+    if (!d) return;
+    const fill = (id, arr, label, keyFn, textFn) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const prev = el.value;
+      const itemsArr = arr || [];
+      el.innerHTML = '<option value="">' + esc(label) + '</option>' + itemsArr.map(x =>
+        '<option value="' + esc(keyFn(x)) + '">' + esc(textFn(x)) + '</option>'
+      ).join('');
+      const hasPrev = prev && itemsArr.some(x => String(keyFn(x)) === String(prev));
+      el.value = hasPrev ? prev : '';
+    };
+    fill('fltMonth', d.months, 'Semua Bulan', m => m.key, m => m.label);
+    fill('fltShift', d.shifts, 'Semua Shift', x => x, x => x);
+    fill('fltAkt', d.aktifitas, 'Semua Aktifitas', x => x, x => x);
+
+    const uniqueBrands = [];
+    const seenB = {};
+    (d.fluids || []).forEach(f => {
+      const name = (f && f[0]) ? String(f[0]).trim() : '';
+      if (!name) return;
+      if (!seenB[name]) { seenB[name] = true; uniqueBrands.push(name); }
+    });
+    uniqueBrands.sort((a, b) => a.localeCompare(b, 'id'));
+    fill('fltBrand', uniqueBrands, 'Semua Brand', x => x, x => x);
+  }
+
+  function renderDashboardCharts() {
+    const chart = supBundle && supBundle.chart;
+    if (!chart) return;
+    const d = chart.dicts || {};
+    const dates = d.dates || [];
+    const months = d.months || [];
+    const units = d.units || [];
+    const fluids = d.fluids || [];
+    const shifts = d.shifts || [];
+    const aktifitas = d.aktifitas || [];
+    const kpi = chart.kpi || {};
+
+    document.getElementById('dashGenAt').textContent = 'Update: ' + (chart.generatedAt || '-');
+    document.getElementById('dashKpis').innerHTML = [
+      ['Total Baris Log', fmtNum(kpi.totalLogRows)],
+      ['Qty Valid', fmtNum(kpi.validQtyRows)],
+      ['Approved', fmtNum(kpi.approvedRows)],
+      ['Qty Kosong', fmtNum(kpi.qtyEmptyRows)],
+      ['Populasi Unit', fmtNum(kpi.totalUnitsMaster)],
+      ['Pending', fmtNum(kpi.totalPending)]
+    ].map(x => '<div class="kpi-box"><div class="k-lbl">' + esc(x[0]) + '</div><div class="k-val">' + esc(x[1]) + '</div></div>').join('');
+
+    const fltMonth = document.getElementById('fltMonth').value;
+    const fltShift = document.getElementById('fltShift').value;
+    const fltCat = document.getElementById('fltCat').value;
+    const fltAkt = document.getElementById('fltAkt').value;
+    const fltBrand = document.getElementById('fltBrand').value;
+
+    const hasAnyFilter = Boolean(fltMonth || fltShift || fltCat || fltAkt || fltBrand);
+    document.getElementById('btnResetFilters').classList.toggle('hidden', !hasAnyFilter);
+
+    const byMonth = {};
+    const byCat = { Oil: 0, Grease: 0, Coolant: 0, Kosong: 0 };
+    const byUnit = {};
+    const byFluid = {};
+
+    // Agregat harian (terpengaruh semua filter termasuk fltBrand)
+    const dailyMap = {};     // dateKey -> { meta, total, Oil, Grease, Coolant, Kosong, byBrand: { brand: qty } }
+    const brandTotMap = {};  // brand -> { name, cat, total }
+
+    // Agregat matriks Brand × Fluida (mengabaikan fltBrand agar pengguna bisa klik pindah brand langsung)
+    const matrixDateMap = {};
+    const matrixPairMap = {}; // "brand||cat" -> { brand, cat, total, byDay: { dateKey: qty } }
+
+    let grandFilteredTotal = 0;
+
+    (chart.cube || []).forEach(b => {
+      const dateIdx = b[0];
+      const dateObj = dates[dateIdx];
+      const monthObj = dateObj ? months[dateObj.mIdx] : null;
+      const unitObj = units[b[1]];
+      const fluidObj = fluids[b[2]];
+      const shift = shifts[b[4]];
+      const akt = aktifitas[b[5]];
+      const qty = Number(b[8]) || 0;
+
+      const brandName = (fluidObj && fluidObj[0]) ? String(fluidObj[0]).trim() : '-';
+      const rawCat = (fluidObj && fluidObj[1]) ? String(fluidObj[1]).trim() : '';
+      const cat = (rawCat === 'Oil' || rawCat === 'Grease' || rawCat === 'Coolant') ? rawCat : 'Kosong';
+
+      if (fltMonth && (!monthObj || monthObj.key !== fltMonth)) return;
+      if (fltShift && shift !== fltShift) return;
+      if (fltCat && cat !== fltCat) return;
+      if (fltAkt && akt !== fltAkt) return;
+
+      const dMeta = extractDateMeta(dateObj, monthObj, dateIdx);
+
+      // Kumpulkan untuk matriks Brand × Fluida (sebelum filter Brand)
+      if (!matrixDateMap[dMeta.key]) matrixDateMap[dMeta.key] = dMeta;
+      const pairKey = brandName + '||' + cat;
+      if (!matrixPairMap[pairKey]) {
+        matrixPairMap[pairKey] = { brand: brandName, cat: cat, total: 0, byDay: {} };
+      }
+      matrixPairMap[pairKey].total += qty;
+      matrixPairMap[pairKey].byDay[dMeta.key] = (matrixPairMap[pairKey].byDay[dMeta.key] || 0) + qty;
+
+      // Filter Brand diterapkan ke semua grafik & KPI terfilter
+      if (fltBrand && brandName !== fltBrand) return;
+
+      grandFilteredTotal += qty;
+
+      const mLbl = monthObj ? monthObj.shortLabel : '-';
+      if (!byMonth[mLbl]) byMonth[mLbl] = { key: monthObj ? monthObj.key : '0', Oil: 0, Grease: 0, Coolant: 0, Kosong: 0, total: 0 };
+      byMonth[mLbl][cat] += qty;
+      byMonth[mLbl].total += qty;
+      byCat[cat] += qty;
+
+      const uLbl = unitObj ? (unitObj[0] + ' (' + unitObj[1] + ')') : '-';
+      byUnit[uLbl] = (byUnit[uLbl] || 0) + qty;
+
+      byFluid[brandName] = (byFluid[brandName] || 0) + qty;
+
+      if (!dailyMap[dMeta.key]) {
+        dailyMap[dMeta.key] = { meta: dMeta, total: 0, Oil: 0, Grease: 0, Coolant: 0, Kosong: 0, byBrand: {} };
+      }
+      dailyMap[dMeta.key].total += qty;
+      dailyMap[dMeta.key][cat] += qty;
+      dailyMap[dMeta.key].byBrand[brandName] = (dailyMap[dMeta.key].byBrand[brandName] || 0) + qty;
+
+      if (!brandTotMap[brandName]) {
+        brandTotMap[brandName] = { name: brandName, cat: cat, total: 0 };
+      }
+      brandTotMap[brandName].total += qty;
+    });
+
+    const activeDayKeys = Object.keys(dailyMap).filter(k => dailyMap[k].total > 0);
+    const badgeEl = document.getElementById('dashFilterBadge');
+    if (badgeEl) {
+      badgeEl.textContent = fmtNum(grandFilteredTotal) + ' L · ' + activeDayKeys.length + ' hari aktif';
+      badgeEl.classList.remove('hidden');
+    }
+
+    // 1. Render Tren Pemakaian Harian
+    renderDailyTrendSection(dailyMap, brandTotMap, fltBrand, fltCat);
+
+    // 2. Render Matriks Tren Harian per Brand & Fluida (cached untuk search/sort cepat)
+    const matrixDates = buildContinuousDates(Object.values(matrixDateMap), false);
+    _matrixRowsCache = Object.values(matrixPairMap);
+    window._lastMatrixDates = matrixDates;
+    window._lastActiveBrandFilter = fltBrand;
+    renderMatrixOnly();
+
+    // 3. Monthly stacked bar
+    const hasEmptyCat = byCat.Kosong > 0;
+    const mArr = Object.keys(byMonth).map(k => Object.assign({ label: k }, byMonth[k])).sort((a, b) => a.key.localeCompare(b.key));
+    const maxM = Math.max(1, ...mArr.map(x => x.total));
+    document.getElementById('chartMonthly').innerHTML = mArr.length
+      ? '<div class="bar-list">' + mArr.map(m =>
+          '<div class="bar-item"><div class="bar-label" title="' + esc(m.label) + '">' + esc(m.label) + '</div>' +
+          '<div class="bar-track">' +
+            (m.Oil > 0 ? '<div class="bar-fill" style="width:' + (m.Oil / maxM * 100).toFixed(2) + '%;background:var(--oil);" title="Oil: ' + esc(fmtNum(m.Oil)) + ' L"></div>' : '') +
+            (m.Grease > 0 ? '<div class="bar-fill" style="width:' + (m.Grease / maxM * 100).toFixed(2) + '%;background:var(--grease);" title="Grease: ' + esc(fmtNum(m.Grease)) + ' L"></div>' : '') +
+            (m.Coolant > 0 ? '<div class="bar-fill" style="width:' + (m.Coolant / maxM * 100).toFixed(2) + '%;background:var(--coolant);" title="Coolant: ' + esc(fmtNum(m.Coolant)) + ' L"></div>' : '') +
+            (m.Kosong > 0 ? '<div class="bar-fill" style="width:' + (m.Kosong / maxM * 100).toFixed(2) + '%;background:var(--empty);" title="Kosong / Lainnya: ' + esc(fmtNum(m.Kosong)) + ' L"></div>' : '') +
+          '</div><div class="bar-val">' + fmtNum(m.total) + ' L</div></div>'
+        ).join('') + '</div><div class="legend">' +
+          '<span><i style="background:var(--oil)"></i>Oil</span>' +
+          '<span><i style="background:var(--grease)"></i>Grease</span>' +
+          '<span><i style="background:var(--coolant)"></i>Coolant</span>' +
+          (hasEmptyCat ? '<span><i style="background:var(--empty)"></i>Kosong / Lainnya</span>' : '') +
+        '</div>'
+      : '<div class="hint">Tidak ada data sesuai filter.</div>';
+
+    // 4. Category bars
+    const catArr = [
+      ['Oil', byCat.Oil, 'var(--oil)'],
+      ['Grease', byCat.Grease, 'var(--grease)'],
+      ['Coolant', byCat.Coolant, 'var(--coolant)']
+    ];
+    if (hasEmptyCat) catArr.push(['Kosong / Lainnya', byCat.Kosong, 'var(--empty)']);
+    const maxC = Math.max(1, ...catArr.map(x => x[1]));
+    document.getElementById('chartCat').innerHTML = '<div class="bar-list">' + catArr.map(c =>
+      '<div class="bar-item"><div class="bar-label">' + esc(c[0]) + '</div><div class="bar-track"><div class="bar-fill" style="width:' + (c[1] / maxC * 100).toFixed(2) + '%;background:' + c[2] + ';"></div></div><div class="bar-val">' + fmtNum(c[1]) + ' L</div></div>'
+    ).join('') + '</div>';
+
+    // 5. Top 10 Unit & Top 10 Brand
+    const renderTop = (id, obj, color) => {
+      const arr = Object.keys(obj).map(k => [k, obj[k]]).sort((a, b) => b[1] - a[1]).slice(0, 10);
+      const max = Math.max(1, ...(arr.map(x => x[1])));
+      document.getElementById(id).innerHTML = arr.length
+        ? '<div class="bar-list">' + arr.map(x =>
+            '<div class="bar-item"><div class="bar-label" title="' + esc(x[0]) + '">' + esc(x[0]) + '</div><div class="bar-track"><div class="bar-fill" style="width:' + (x[1] / max * 100).toFixed(2) + '%;background:' + color + ';"></div></div><div class="bar-val">' + fmtNum(x[1]) + ' L</div></div>'
+          ).join('') + '</div>'
+        : '<div class="hint">Tidak ada data sesuai filter.</div>';
+    };
+    renderTop('chartUnits', byUnit, 'var(--navy)');
+    renderTop('chartFluids', byFluid, 'var(--blue)');
+
+    // 6. Anomalies
+    const anoms = chart.anomalies || [];
+    document.getElementById('anomSubtitle').textContent = 'Total: ' + (chart.totalAnomalies || 0) + (chart.anomaliesTruncated ? ' (ditampilkan 500 teratas)' : '');
+    document.getElementById('dashAnomalies').innerHTML = anoms.length
+      ? '<table class="tbl"><thead><tr><th>ID</th><th>Tanggal</th><th>Unit</th><th>Brand</th><th>Qty</th><th>Masalah</th></tr></thead><tbody>' +
+        anoms.slice(0, 100).map(a =>
+          '<tr><td>' + esc(a.id) + '</td><td>' + esc(a.date) + '</td><td>' + esc(a.unitNo) + '</td><td>' + esc(a.brand || '-') + '</td><td>' + esc(a.qty === '' ? '-' : a.qty) + '</td><td style="color:#b91c1c;">' + esc(a.issue) + '</td></tr>'
+        ).join('') + '</tbody></table>' + (anoms.length > 100 ? '<div class="hint" style="margin-top:6px;">Menampilkan 100 dari ' + anoms.length + ' anomali termuat.</div>' : '')
+      : '<div class="hint ok">Tidak ditemukan anomali data pada Log Harian.</div>';
+  }
+
+  function renderDailyTrendSection(dailyMap, brandTotMap, fltBrand, fltCat) {
+    const statsEl = document.getElementById('dailyTrendStats');
+    const chartEl = document.getElementById('chartDailyTrend');
+    const subEl = document.getElementById('dailyTrendSub');
+
+    const activeMetas = Object.keys(dailyMap).map(k => dailyMap[k].meta);
+    if (!activeMetas.length) {
+      statsEl.innerHTML = [
+        ['Total Periode', '0 L', ''],
+        ['Rata² / Hari Aktif', '0 L', ''],
+        ['Puncak Harian', '-', ''],
+        ['Hari Aktif', '0 hari', '']
+      ].map(s => '<div class="trend-stat"><div class="ts-lbl">' + s[0] + '</div><div class="ts-val">' + s[1] + '</div><div class="ts-sub">' + s[2] + '</div></div>').join('');
+      chartEl.innerHTML = '<div class="hint">Tidak ada data pemakaian harian sesuai filter.</div>';
+      _trendRenderCache = null;
+      return;
+    }
+
+    const displayDates = buildContinuousDates(activeMetas, trendState.fillGaps);
+
+    let totalPeriod = 0;
+    let activeDays = 0;
+    let peakVal = -1;
+    let peakLabel = '-';
+    displayDates.forEach(dm => {
+      const rec = dailyMap[dm.key];
+      const v = rec ? rec.total : 0;
+      totalPeriod += v;
+      if (v > 0) activeDays++;
+      if (v > peakVal) { peakVal = v; peakLabel = dm.shortLabel; }
+    });
+    const avgActive = activeDays > 0 ? totalPeriod / activeDays : 0;
+
+    statsEl.innerHTML = [
+      ['Total Periode', fmtNum(totalPeriod) + ' L', fltBrand ? ('Brand: ' + fltBrand) : (fltCat ? ('Kategori: ' + fltCat) : 'Semua Brand & Fluida')],
+      ['Rata² / Hari Aktif', fmtNum(avgActive) + ' L', activeDays > 0 ? 'dari ' + activeDays + ' hari bertransaksi' : '-'],
+      ['Puncak Harian', fmtNum(Math.max(0, peakVal)) + ' L', peakLabel],
+      ['Hari Aktif', activeDays + ' hari', 'Rentang ' + displayDates.length + ' tgl tampil']
+    ].map(s => '<div class="trend-stat"><div class="ts-lbl">' + esc(s[0]) + '</div><div class="ts-val">' + esc(s[1]) + '</div><div class="ts-sub" title="' + esc(s[2]) + '">' + esc(s[2]) + '</div></div>').join('');
+
+    if (subEl) {
+      subEl.textContent = (fltBrand ? 'Fokus Brand: ' + fltBrand + ' · ' : '') +
+        (trendState.mode === 'brand' ? 'Rincian Top 8 Brand + Lainnya' : 'Rincian per Jenis Fluida') +
+        ' · Arahkan kursor / ketuk tanggal untuk detail lengkap';
+    }
+
+    // Bangun series data
+    let series = [];
+    if (fltBrand) {
+      const bRec = brandTotMap[fltBrand];
+      const cat = bRec ? bRec.cat : 'Oil';
+      series = [{
+        key: fltBrand,
+        label: fltBrand,
+        cat: cat,
+        brand: fltBrand,
+        color: CAT_COLORS[cat] || '#0284c7',
+        vals: displayDates.map(dm => (dailyMap[dm.key] && dailyMap[dm.key].byBrand[fltBrand]) ? dailyMap[dm.key].byBrand[fltBrand] : 0)
+      }];
+    } else if (trendState.mode === 'brand') {
+      const sortedBrands = Object.values(brandTotMap).filter(x => x.total > 0).sort((a, b) => b.total - a.total);
+      const topBrands = sortedBrands.slice(0, 8);
+      const restBrands = sortedBrands.slice(8);
+      series = topBrands.map((b, i) => ({
+        key: b.name,
+        label: b.name,
+        cat: b.cat,
+        brand: b.name,
+        color: BRAND_PALETTE[i % BRAND_PALETTE.length],
+        vals: displayDates.map(dm => (dailyMap[dm.key] && dailyMap[dm.key].byBrand[b.name]) ? dailyMap[dm.key].byBrand[b.name] : 0)
+      }));
+      if (restBrands.length) {
+        const restSet = {};
+        restBrands.forEach(b => { restSet[b.name] = true; });
+        series.push({
+          key: '__OTHER__',
+          label: 'Brand Lainnya (' + restBrands.length + ')',
+          cat: '',
+          brand: '',
+          color: '#94a3b8',
+          vals: displayDates.map(dm => {
+            const rec = dailyMap[dm.key];
+            if (!rec) return 0;
+            let sum = 0;
+            Object.keys(rec.byBrand).forEach(bn => { if (restSet[bn]) sum += rec.byBrand[bn]; });
+            return sum;
+          })
+        });
+      }
+    } else {
+      const cats = ['Oil', 'Grease', 'Coolant'];
+      const hasKosong = displayDates.some(dm => dailyMap[dm.key] && dailyMap[dm.key].Kosong > 0);
+      if (hasKosong) cats.push('Kosong');
+      series = cats.map(c => ({
+        key: c,
+        label: c === 'Kosong' ? 'Kosong / Lainnya' : c,
+        cat: c,
+        brand: '',
+        color: CAT_COLORS[c],
+        vals: displayDates.map(dm => dailyMap[dm.key] ? (dailyMap[dm.key][c] || 0) : 0)
+      }));
+    }
+
+    const dailyTotals = displayDates.map((dm, i) =>
+      trendState.chartType === 'bar'
+        ? series.reduce((acc, s) => acc + (s.vals[i] || 0), 0)
+        : Math.max(0, ...series.map(s => s.vals[i] || 0))
+    );
+    const maxDataVal = Math.max(1, ...dailyTotals);
+    const yAxis = calcYAxis(maxDataVal);
+
+    const n = displayDates.length;
+    const minW = n > 20 ? n * 38 : 740;
+    const H = 262;
+    const padL = 50, padR = 16, padT = 22, padB = 46;
+    const plotW = minW - padL - padR;
+    const plotH = H - padT - padB;
+    const slotW = plotW / n;
+    const yBase = padT + plotH;
+    const yPos = v => yBase - (v / yAxis.max) * plotH;
+    const cx = i => padL + (i + 0.5) * slotW;
+
+    let svg = '<svg viewBox="0 0 ' + minW + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" style="min-width:' + (n > 20 ? minW + 'px' : '100%') + ';">';
+
+    // Grid horizontal & label Y
+    yAxis.steps.forEach(t => {
+      const y = yPos(t).toFixed(1);
+      svg += '<line x1="' + padL + '" y1="' + y + '" x2="' + (minW - padR) + '" y2="' + y + '" stroke="' + (t === 0 ? '#cbd5e1' : '#eef2f6') + '" stroke-width="1"/>';
+      svg += '<text x="' + (padL - 8) + '" y="' + (parseFloat(y) + 3.5).toFixed(1) + '" text-anchor="end" fill="#64748b" font-size="10.5">' + esc(fmtAxisNum(t)) + '</text>';
+    });
+
+    // Sorot kolom hover
+    svg += '<rect id="trendHoverBand" x="0" y="' + padT + '" width="' + slotW.toFixed(1) + '" height="' + plotH + '" fill="#0284c7" fill-opacity="0.07" opacity="0" rx="4"/>';
+
+    if (trendState.chartType === 'bar') {
+      const barW = Math.min(46, Math.max(8, slotW * 0.62));
+      displayDates.forEach((dm, i) => {
+        let accY = yBase;
+        const x = cx(i) - barW / 2;
+        const activeSegs = [];
+        series.forEach(s => {
+          const val = s.vals[i] || 0;
+          if (val > 0) activeSegs.push({ val: val, color: s.color });
+        });
+        activeSegs.forEach((seg, si) => {
+          const h = (seg.val / yAxis.max) * plotH;
+          const yTop = accY - h;
+          const isTop = si === activeSegs.length - 1;
+          svg += '<rect x="' + x.toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(0.8, h).toFixed(1) + '" fill="' + seg.color + '"' +
+            (isTop ? ' rx="3"' : '') + (activeSegs.length > 1 ? ' stroke="#ffffff" stroke-width="0.7"' : '') + '/>';
+          accY = yTop;
+        });
+
+        const tot = dailyMap[dm.key] ? dailyMap[dm.key].total : 0;
+        if (tot > 0 && (n <= 24 || tot === peakVal)) {
+          svg += '<text x="' + cx(i).toFixed(1) + '" y="' + Math.max(12, accY - 5).toFixed(1) + '" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="700">' + esc(fmtNum(tot)) + '</text>';
+        }
+      });
+    } else {
+      // Mode Garis (Line Chart)
+      if (series.length === 1) {
+        const s = series[0];
+        if (n === 1) {
+          const y = yPos(s.vals[0] || 0);
+          svg += '<circle cx="' + cx(0).toFixed(1) + '" cy="' + y.toFixed(1) + '" r="6" fill="' + s.color + '" stroke="#fff" stroke-width="2"/>';
+          svg += '<text x="' + cx(0).toFixed(1) + '" y="' + Math.max(13, y - 10).toFixed(1) + '" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">' + esc(fmtNum(s.vals[0] || 0)) + ' L</text>';
+        } else {
+          const pts = s.vals.map((v, i) => cx(i).toFixed(1) + ',' + yPos(v).toFixed(1));
+          const areaPts = pts.join(' ') + ' ' + cx(n - 1).toFixed(1) + ',' + yBase.toFixed(1) + ' ' + cx(0).toFixed(1) + ',' + yBase.toFixed(1);
+          svg += '<polygon points="' + areaPts + '" fill="' + s.color + '" fill-opacity="0.13"/>';
+          svg += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + s.color + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
+          s.vals.forEach((v, i) => {
+            if (v > 0 || n <= 16) {
+              svg += '<circle cx="' + cx(i).toFixed(1) + '" cy="' + yPos(v).toFixed(1) + '" r="' + (v > 0 ? 3.6 : 2) + '" fill="' + s.color + '" stroke="#fff" stroke-width="1.2"/>';
+            }
+          });
+        }
+      } else {
+        // Garis total tipis sebagai acuan jika > 1 series
+        if (n > 1) {
+          const totPts = displayDates.map((dm, i) => {
+            const t = dailyMap[dm.key] ? dailyMap[dm.key].total : 0;
+            return cx(i).toFixed(1) + ',' + yPos(t).toFixed(1);
+          });
+          // Hanya tampil jika max total <= yAxis.max agar tidak terpotong
+          const maxTot = Math.max(0, ...displayDates.map(dm => dailyMap[dm.key] ? dailyMap[dm.key].total : 0));
+          if (maxTot <= yAxis.max) {
+            svg += '<polyline points="' + totPts.join(' ') + '" fill="none" stroke="#334155" stroke-opacity="0.3" stroke-width="1.4" stroke-dasharray="4 3" stroke-linejoin="round"/>';
+          }
+        }
+        series.forEach(s => {
+          if (n === 1) {
+            if ((s.vals[0] || 0) <= 0) return;
+            const y = yPos(s.vals[0]);
+            svg += '<circle cx="' + cx(0).toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" fill="' + s.color + '" stroke="#fff" stroke-width="1.5"/>';
+          } else {
+            const pts = s.vals.map((v, i) => cx(i).toFixed(1) + ',' + yPos(v).toFixed(1));
+            svg += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + s.color + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+            s.vals.forEach((v, i) => {
+              if (v > 0 && n <= 28) {
+                svg += '<circle cx="' + cx(i).toFixed(1) + '" cy="' + yPos(v).toFixed(1) + '" r="3" fill="' + s.color + '" stroke="#fff" stroke-width="1"/>';
+              }
+            });
+          }
+        });
+      }
+    }
+
+    // Label sumbu X dengan anti-tumpuk otomatis
+    const maxLabels = Math.max(4, Math.floor(plotW / 54));
+    const stepLbl = Math.max(1, Math.ceil(n / maxLabels));
+    displayDates.forEach((dm, i) => {
+      if (i % stepLbl === 0 || i === n - 1) {
+        svg += '<text x="' + cx(i).toFixed(1) + '" y="' + (yBase + 16) + '" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">' + esc(dm.shortLabel) + '</text>';
+      }
+    });
+
+    // Hit area transparan per tanggal untuk hover/tap tooltip
+    displayDates.forEach((dm, i) => {
+      const hx = (padL + i * slotW).toFixed(1);
+      svg += '<rect class="trend-hit" data-didx="' + i + '" x="' + hx + '" y="' + padT + '" width="' + slotW.toFixed(1) + '" height="' + (plotH + 22) + '" fill="transparent" style="cursor:pointer;"/>';
+    });
+
+    svg += '</svg>';
+
+    // Simpan cache untuk tooltip dinamis
+    _trendRenderCache = {
+      dates: displayDates,
+      dailyMap: dailyMap,
+      series: series,
+      minW: minW,
+      padL: padL,
+      slotW: slotW,
+      n: n
+    };
+
+    // Legend (clickable jika per brand)
+    let legendHtml = '<div class="legend">';
+    if (fltBrand) {
+      legendHtml += '<button type="button" class="legend-btn active" onclick="toggleBrandFilter(this.dataset.brand)" data-brand="' + esc(fltBrand) + '"><i style="background:' + (series[0] ? series[0].color : '#0284c7') + '"></i>' + esc(fltBrand) + ' ✕</button>';
+    } else if (trendState.mode === 'brand') {
+      legendHtml += series.map(s => {
+        if (s.brand) {
+          return '<button type="button" class="legend-btn" data-brand="' + esc(s.brand) + '" onclick="toggleBrandFilter(this.dataset.brand)" title="Klik untuk fokus brand ini"><i style="background:' + s.color + '"></i>' + esc(s.label) + (s.cat ? ' <span style="color:#64748b;font-weight:500;">(' + esc(s.cat) + ')</span>' : '') + '</button>';
+        }
+        return '<span><i style="background:' + s.color + '"></i>' + esc(s.label) + '</span>';
+      }).join('');
+    } else {
+      legendHtml += series.map(s => '<span><i style="background:' + s.color + '"></i>' + esc(s.label) + '</span>').join('');
+    }
+    legendHtml += '</div>';
+
+    const oneDayNote = activeDays === 1
+      ? '<div class="hint" style="margin-top:8px;">Baru terdapat <b>1 hari aktif</b> pada filter ini (' + esc(peakLabel) + '). Pilih bulan lain atau <b>Semua Bulan</b> untuk melihat tren lintas hari.</div>'
+      : '';
+
+    chartEl.innerHTML =
+      '<div class="trend-svg-wrap" id="trendSvgWrap">' +
+        '<div class="trend-svg-inner" id="trendSvgInner" style="' + (n > 20 ? 'min-width:' + minW + 'px;' : '') + '">' +
+          svg +
+          '<div class="trend-tooltip" id="trendTooltip"></div>' +
+        '</div>' +
+      '</div>' +
+      legendHtml +
+      oneDayNote;
+
+    // Bind hover / tap listener secara aman
+    const hits = chartEl.querySelectorAll('.trend-hit');
+    hits.forEach(el => {
+      const idx = parseInt(el.getAttribute('data-didx'), 10);
+      el.addEventListener('mouseenter', () => showTrendTooltip(idx));
+      el.addEventListener('click', () => showTrendTooltip(idx));
+    });
+    const inner = document.getElementById('trendSvgInner');
+    if (inner) {
+      inner.addEventListener('mouseleave', hideTrendTooltip);
+    }
+  }
+
+  function showTrendTooltip(idx) {
+    const c = _trendRenderCache;
+    const tip = document.getElementById('trendTooltip');
+    const band = document.getElementById('trendHoverBand');
+    const inner = document.getElementById('trendSvgInner');
+    if (!c || !tip || !inner || isNaN(idx) || idx < 0 || idx >= c.n) return;
+
+    const dm = c.dates[idx];
+    const rec = c.dailyMap[dm.key];
+    const tot = rec ? rec.total : 0;
+
+    if (band) {
+      band.setAttribute('x', (c.padL + idx * c.slotW).toFixed(1));
+      band.setAttribute('opacity', '1');
+    }
+
+    let html = '<div class="tt-date"><span>' + esc(dm.fullLabel) + '</span><span>' + fmtNum(tot) + ' L</span></div>';
+    if (!rec || tot <= 0) {
+      html += '<div style="color:#cbd5e1;font-size:11px;">Tidak ada pemakaian tercatat</div>';
+    } else if (trendState.mode === 'brand' || document.getElementById('fltBrand').value) {
+      const brandEntries = Object.keys(rec.byBrand)
+        .map(bn => [bn, rec.byBrand[bn]])
+        .filter(x => x[1] > 0)
+        .sort((a, b) => b[1] - a[1]);
+      const colorMap = {};
+      c.series.forEach(s => { if (s.brand) colorMap[s.brand] = s.color; });
+      brandEntries.slice(0, 8).forEach(x => {
+        const pct = tot > 0 ? Math.round((x[1] / tot) * 100) : 0;
+        html += '<div class="tt-row"><span class="tt-name"><span class="tt-dot" style="background:' + (colorMap[x[0]] || '#94a3b8') + '"></span>' + esc(x[0]) + '</span><span class="tt-val">' + fmtNum(x[1]) + ' L (' + pct + '%)</span></div>';
+      });
+      if (brandEntries.length > 8) {
+        html += '<div style="color:#cbd5e1;font-size:10px;margin-top:3px;">+' + (brandEntries.length - 8) + ' brand lainnya</div>';
+      }
+    } else {
+      c.series.forEach(s => {
+        const v = s.vals[idx] || 0;
+        if (v > 0) {
+          const pct = tot > 0 ? Math.round((v / tot) * 100) : 0;
+          html += '<div class="tt-row"><span class="tt-name"><span class="tt-dot" style="background:' + s.color + '"></span>' + esc(s.label) + '</span><span class="tt-val">' + fmtNum(v) + ' L (' + pct + '%)</span></div>';
+        }
+      });
+      // Tambahkan top 3 brand hari itu agar tetap detail meski di mode Kategori
+      const topB = Object.keys(rec.byBrand).map(bn => [bn, rec.byBrand[bn]]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 4);
+      if (topB.length) {
+        html += '<div style="border-top:1px solid rgba(255,255,255,.15);margin-top:5px;padding-top:4px;font-size:10px;color:#cbd5e1;">Brand hari ini:</div>';
+        topB.forEach(x => {
+          html += '<div class="tt-row"><span class="tt-name" style="color:#e2e8f0;">' + esc(x[0]) + '</span><span class="tt-val">' + fmtNum(x[1]) + ' L</span></div>';
+        });
+      }
+    }
+
+    tip.innerHTML = html;
+    tip.style.display = 'block';
+
+    const pctX = ((c.padL + (idx + 0.5) * c.slotW) / c.minW) * 100;
+    if (idx >= c.n / 2) {
+      tip.style.left = 'auto';
+      tip.style.right = Math.max(2, (100 - pctX + 2)).toFixed(1) + '%';
+    } else {
+      tip.style.right = 'auto';
+      tip.style.left = Math.max(2, (pctX + 2)).toFixed(1) + '%';
+    }
+  }
+
+  function hideTrendTooltip() {
+    const tip = document.getElementById('trendTooltip');
+    const band = document.getElementById('trendHoverBand');
+    if (tip) tip.style.display = 'none';
+    if (band) band.setAttribute('opacity', '0');
+  }
+
+  function renderMatrixOnly() {
+    const box = document.getElementById('dailyBrandMatrix');
+    if (!box) return;
+    const dates = window._lastMatrixDates || [];
+    const fltBrand = window._lastActiveBrandFilter || '';
+    const q = trendState.search || '';
+    const sortKey = trendState.sort || 'total_desc';
+
+    let rows = (_matrixRowsCache || []).filter(r => {
+      if (!q) return true;
+      return r.brand.toLowerCase().indexOf(q) !== -1 || r.cat.toLowerCase().indexOf(q) !== -1;
+    }).map(r => {
+      let peak = 0;
+      let peakLbl = '-';
+      let activeDays = 0;
+      const vals = dates.map(dm => {
+        const v = r.byDay[dm.key] || 0;
+        if (v > 0) activeDays++;
+        if (v > peak) { peak = v; peakLbl = dm.shortLabel; }
+        return v;
+      });
+      return {
+        brand: r.brand,
+        cat: r.cat,
+        total: r.total,
+        activeDays: activeDays,
+        avg: activeDays > 0 ? r.total / activeDays : 0,
+        peak: peak,
+        peakLbl: peakLbl,
+        vals: vals
+      };
+    });
+
+    rows.sort((a, b) => {
+      if (sortKey === 'peak_desc') return b.peak - a.peak || b.total - a.total;
+      if (sortKey === 'name_asc') return a.brand.localeCompare(b.brand, 'id');
+      if (sortKey === 'cat_asc') return a.cat.localeCompare(b.cat, 'id') || b.total - a.total;
+      return b.total - a.total || a.brand.localeCompare(b.brand, 'id');
+    });
+
+    if (!rows.length || !dates.length) {
+      box.innerHTML = '<div class="hint">Tidak ada data brand &amp; fluida sesuai filter.</div>';
+      return;
+    }
+
+    const colTotals = dates.map((_, di) => rows.reduce((s, r) => s + r.vals[di], 0));
+    const grandTotal = rows.reduce((s, r) => s + r.total, 0);
+
+    let html = '<div class="matrix-wrap"><table class="matrix-tbl"><thead><tr>' +
+      '<th class="col-brand">Brand / Jenis Fluida</th>' +
+      '<th style="text-align:center;">Tren</th>' +
+      '<th>Total</th>' +
+      '<th>Rata²/Hr</th>' +
+      '<th>Puncak</th>' +
+      dates.map(dm => '<th title="' + esc(dm.fullLabel) + '">' + esc(dm.shortLabel) + '</th>').join('') +
+      '</tr></thead><tbody>';
+
+    rows.forEach((r, ri) => {
+      const isAct = fltBrand && r.brand === fltBrand;
+      const color = CAT_COLORS[r.cat] || '#64748b';
+      const rgb = CAT_RGB[r.cat] || '100,116,139';
+      html += '<tr class="' + (isAct ? 'row-active' : '') + '" data-brand="' + esc(r.brand) + '" onclick="toggleBrandFilter(this.dataset.brand)" title="Klik untuk fokus tren ' + esc(r.brand) + '">' +
+        '<td class="col-brand"><div class="b-name">' + esc(r.brand) + '</div>' +
+          '<div class="b-meta"><span class="cat-chip cat-' + esc(r.cat) + '">' + esc(r.cat === 'Kosong' ? 'Lainnya' : r.cat) + '</span>' +
+          (isAct ? '<span class="pill pill-blue">✓ Fokus Grafik</span>' : '') +
+          '</div></td>' +
+        '<td class="col-spark">' + buildSparklineSvg(r.vals, color) + '</td>' +
+        '<td class="col-total">' + fmtNum(r.total) + ' L</td>' +
+        '<td class="col-stat">' + fmtNum(r.avg) + '</td>' +
+        '<td class="col-stat" title="' + esc(r.peakLbl) + '">' + fmtNum(r.peak) + '</td>' +
+        r.vals.map((v, di) => {
+          if (v <= 0) return '<td class="m-cell m-zero">-</td>';
+          const alpha = (0.08 + 0.28 * (v / Math.max(1, r.peak))).toFixed(2);
+          const pctDay = colTotals[di] > 0 ? Math.round((v / colTotals[di]) * 100) : 0;
+          return '<td class="m-cell m-pos" style="background:rgba(' + rgb + ',' + alpha + ');" title="' +
+            esc(r.brand + ' · ' + dates[di].fullLabel + ': ' + fmtNum(v) + ' L (' + pctDay + '% dari total hari itu)') + '">' +
+            fmtNum(v) + '</td>';
+        }).join('') +
+      '</tr>';
+    });
+
+    html += '</tbody><tfoot><tr>' +
+      '<td class="col-brand">TOTAL HARIAN (' + rows.length + ' brand/fluida)</td>' +
+      '<td class="col-spark">' + buildSparklineSvg(colTotals, '#0f172a') + '</td>' +
+      '<td class="col-total">' + fmtNum(grandTotal) + ' L</td>' +
+      '<td>-</td>' +
+      '<td>' + fmtNum(Math.max(0, ...colTotals)) + '</td>' +
+      colTotals.map(t => '<td class="m-cell">' + (t > 0 ? fmtNum(t) : '-') + '</td>').join('') +
+    '</tr></tfoot></table></div>';
+
+    box.innerHTML = html;
+  }
+
+  // ==================== PENGATURAN PIN & SINKRONISASI BMC ====================
+
+  function renderSettingsInfo() {
+    const missing = INIT.bmcOnlyBrands || [];
+    const sum = document.getElementById('bmcDiffSummary');
+    if (sum) sum.textContent = 'Master Kolom N: ' + (INIT.brandFluida || []).length + ' brand · Belum di Kolom N: ' + missing.length;
+    const listBox = document.getElementById('bmcOnlyList');
+    if (listBox) {
+      listBox.innerHTML = missing.length
+        ? '<span class="pill pill-warn">' + missing.length + ' spesifikasi BMC belum ada di Kolom N:</span> ' + missing.map(esc).join(', ')
+        : '<span class="pill pill-ok">Semua spesifikasi valid BMC sudah terdaftar di Kolom N (Master Data).</span>';
+    }
+    const sheets = (supBundle && supBundle.chart && supBundle.chart.sheetsInfo) || [];
+    const box = document.getElementById('sheetsInfoBox');
+    if (box) {
+      box.innerHTML = sheets.length
+        ? '<table class="tbl"><thead><tr><th>Nama Sheet</th><th>Status</th><th>Baris Data</th></tr></thead><tbody>' +
+          sheets.map(s => '<tr><td><b>' + esc(s.name) + '</b></td><td>' + (s.exists ? '<span class="pill pill-ok">Ada</span>' : '<span class="pill pill-red">Hilang</span>') + '</td><td>' + fmtNum(s.rows) + '</td></tr>').join('') +
+          '</tbody></table>'
+        : '<div class="hint">Data status sheet akan tampil setelah login Panel Pengawas.</div>';
+    }
+  }
+
+  async function saveNewPin() {
+    if (!supAuth) { showToast('Sesi pengawas belum aktif.', 'err'); return; }
+    const p1 = document.getElementById('chgPin1').value.trim();
+    const p2 = document.getElementById('chgPin2').value.trim();
+    if (p1.length < 4) { showToast('PIN baru minimal 4 karakter.', 'err'); return; }
+    if (p1 !== p2) { showToast('Konfirmasi PIN baru tidak cocok.', 'err'); return; }
+
+    const btn = document.getElementById('btnSaveNewPin');
+    btn.disabled = true;
+    try {
+      const res = await callGas('changeSupervisorPin', [supAuth, p1, p2]);
+      supAuth.pin = p1;
+      document.getElementById('chgPin1').value = '';
+      document.getElementById('chgPin2').value = '';
+      showToast(res.message, 'ok');
+    } catch (e) {
+      showToast('Gagal ubah PIN: ' + e.message, 'err');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function saveAllowedNames() {
+    if (!supAuth) { showToast('Sesi pengawas belum aktif.', 'err'); return; }
+    const csv = document.getElementById('setAllowedNames').value;
+    const btn = document.getElementById('btnSaveNames');
+    btn.disabled = true;
+    try {
+      const res = await callGas('updateSupervisorSettings', [supAuth, csv]);
+      showToast(res.message, 'ok');
+    } catch (e) {
+      showToast('Gagal simpan nama: ' + e.message, 'err');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function runSyncMasterFromBmc() {
+    if (!supAuth) { showToast('Sesi pengawas belum aktif.', 'err'); return; }
+    const btn = document.getElementById('btnRunSyncBmc');
+    btn.disabled = true;
+    btn.textContent = 'Menyinkronkan...';
+    try {
+      const res = await callGas('syncMasterFromBmc', [supAuth, {
+        syncBrands: document.getElementById('chkSyncBrand').checked,
+        syncGroups: document.getElementById('chkSyncGroup').checked,
+        syncComponents: document.getElementById('chkSyncComp').checked
+      }]);
+      if (res.initData) {
+        INIT = res.initData;
+        applyInitDataToDOM(false, { forceRender: true });
+        if (supBundle && supBundle.pending) renderPendingPanel(supBundle.pending);
+      }
+      showToast(
+        'Sinkron selesai: +' + (res.addedBrands || []).length +
+        ' Brand, +' + (res.addedGroups || []).length +
+        ' Group, +' + (res.addedComponents || []).length + ' Component.',
+        'ok'
+      );
+    } catch (e) {
+      showToast('Gagal sinkron BMC: ' + e.message, 'err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Jalankan Sinkronisasi Sekarang';
+    }
+  }
+
+  // ==================== BOOTSTRAP ====================
+
+  (function initApp() {
+    applyBrandLogo();
+
+    const startMobile = INITIAL_MODE === 'mobile' || (!INITIAL_MODE && window.innerWidth <= 640);
+    setLayoutMode(startMobile ? 'mobile' : 'laptop');
+
+    items = [createEmptyItem()];
+    renderItems();
+
+    if (INITIAL_VIEW === 'pengawas') switchView('pengawas');
+    syncInitData(false);
+
+    // Auto-sinkronisasi latar belakang tiap 60 detik
+    setInterval(() => {
+      if (document.visibilityState === 'visible') syncInitData(false);
+    }, 60000);
+  })();
+</script>
+</body>
+</html>
